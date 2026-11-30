@@ -1,0 +1,1736 @@
+source_file,title,journal,publisher,authors,affiliations,corresponding_author,corresponding_email,abstract,year,doi,keywords,raw_text,extraction_notes
+Elsevier/1-s2.0-S0167404826003469-main.pdf,Multimodal cyber threat intelligence fusion for healthcare cybersecurity risk assessment: A systematic review,Computers & Security,Elsevier,Oluseun Akeredolu; Gregory Epiphaniou; Carsten Maple,"Secure Cyber Systems Research Group (SCSRG), WMG, University of Warwick, CV4 7AL, Coventry, United Kingdom",O. Akeredolu,Olu.Akeredolu@warwick.ac.uk,"Healthcare's digital transformation has drastically expanded its attack surface, making robust Cybersecurity Risk Assessment (CSRA) a critical patient safety imperative. However, a persistent ""implementation gap"" —manifest as an assurance deficiency —hinders the adoption of Cyber Threat Intelligence (CTI) in clinical practice. This review addresses this gap through a preregistered PRISMA protocol, synthesising 43 peer-reviewed studies (2020 –2024). Our reproducible analysis, with sensitivity validation confirming taxonomy stability (κ 0.85, asymptotic 95% CI: 0.78 –0.92), identifies three recurring failure modes that underpin the implementation gap: (i) semantic misalignment between CTI artefacts and CSRA constructs, (ii) regulatory drift from absent clause-level traceability, and (iii) deployment discontinuity due to edge-resource constraints. From this synthesis, we derive a sixdomain taxonomy that outlines the requirements for clinical deployment. The paper makes two interconnected contributions. First, we provide a systematic evidence synthesis that identifies and analyses the triadic constraint failure. Second, derived directly from this synthesis, we present a conceptual harmonisation framework —a design blueprint —that integrates explainability, regulatory traceability, and resource-aware fusion as coequal design constraints. The resulting framework offers a practical rubric for Security Operations Centres (SOCs) to evaluate the audit-readiness and deployment feasibility of CTI-informed risk assessment tools, and a clear, actionable research agenda including a defined pathway for empirically validating the proposed blueprint.",2026,10.1016/j.cose.2026.105170,Cybersecurity risk assessment; Cyber threat intelligence; Multimodal fusion; Healthcare Security; Regulatory Compliance; Edge Computing,"Multimodal cyber threat intelligence fusion for healthcare cybersecurity 
+risk assessment: A systematic review
+Oluseun Akeredolu*
+, Gregory Epiphaniou, Carsten Maple
+Secure Cyber Systems Research Group (SCSRG), WMG, University of Warwick, CV4 7AL, Coventry, United Kingdom
+ARTICLE INFO
+Dataset link:  https://osf.io/86bdg/
+Keywords:
+Cybersecurity risk assessment
+Cyber threat intelligence
+Multimodal fusion
+Healthcare Security
+Regulatory Compliance
+Edge ComputingABSTRACT
+Healthcare's digital transformation has drastically expanded its attack surface, making robust Cybersecurity Risk 
+Assessment (CSRA) a critical patient safety imperative. However, a persistent ""implementation gap"" —manifest as 
+an assurance deficiency —hinders the adoption of Cyber Threat Intelligence (CTI) in clinical practice. This review 
+addresses this gap through a preregistered PRISMA protocol, synthesising 43 peer-reviewed studies (2020 –2024). 
+Our reproducible analysis, with sensitivity validation confirming taxonomy stability (κ 0.85, asymptotic 95% 
+CI: 0.78 –0.92), identifies three recurring failure modes that underpin the implementation gap: (i) semantic 
+misalignment between CTI artefacts and CSRA constructs, (ii) regulatory drift from absent clause-level trace-
+ability, and (iii) deployment discontinuity due to edge-resource constraints. From this synthesis, we derive a six- 
+domain taxonomy that outlines the requirements for clinical deployment. The paper makes two interconnected 
+contributions. First, we provide a systematic evidence synthesis that identifies and analyses the triadic constraint 
+failure. Second, derived directly from this synthesis, we present a conceptual harmonisation framework —a 
+design blueprint —that integrates explainability, regulatory traceability, and resource-aware fusion as coequal 
+design constraints. The resulting framework offers a practical rubric for Security Operations Centres (SOCs) to 
+evaluate the audit-readiness and deployment feasibility of CTI-informed risk assessment tools, and a clear, 
+actionable research agenda including a defined pathway for empirically validating the proposed blueprint.
+1.Introduction
+Healthcare delivery is undergoing a profound digital transformation, 
+integrating connected technologies from the electronic health record 
+(EHR) to the Internet of Medical Things (IoMT). While this evolution 
+enhances diagnostic and therapeutic capabilities, it also drastically ex-
+pands the clinical attack surface, increasing the potential for cyber -
+attacks to directly harm patient safety, compromise privacy, and disrupt 
+continuity of care (Wen et al., 2024 ). Contemporary syntheses identify 
+the key drivers of this elevated risk profile, including the complex 
+integration of legacy systems, pervasive IoMT connectivity with 
+inherent vulnerabilities, and socio-technical workflow fragilities that 
+collectively magnify both attack vectors and their downstream clinical 
+consequences (He et al., 2021 ; Ahmed et al., 2024 ; Zhang et al., 2023 ).
+In response, cybersecurity risk assessment (CSRA) research has 
+increasingly embraced Cyber Threat Intelligence (CTI) to achieve more 
+predictive situational awareness. In particular, multimodal CTI 
+fusion —in this context, the harmonisation of diverse CTI data sources, 
+including structured threat feeds (e.g., STIX/TAXII), semi-structured reports, and unstructured textual intelligence, as well as the combina -
+tion of analytical methods (e.g., machine learning, heuristic rules, 
+human analysis) needed to process them —has emerged as a promising 
+approach for richer threat representation and early warning (Zeadally 
+et al., 2020 ; Kaloudi and Li, 2020 ).
+The criticality of multimodal CTI fusion for healthcare CSRA stems 
+from the inherently multimodal nature of clinical threats and their cross- 
+domain impact. Healthcare attacks rarely manifest in a single data 
+dimension; as illustrated in Table 9, a ransomware event targeting a 
+Picture Archiving and Communication System (PACS) requires corre -
+lating structured technical indicators (anomalous network traffic) with 
+regulatory clause mappings and multi-field audit evidence to establish a 
+defensible chain from technical event to clinical and compliance 
+outcome. Single-source intelligence —while sufficient for perimeter 
+defence in conventional enterprise IT—fails to capture the semantic 
+bridge between technical indicators and patient safety impacts. Conse -
+quently, the implementation gaps identified in this review (Section 
+3.8)—semantic-pragmatic misalignment affecting 77% of studies (33/ 
+43), regulatory-methodological drift in 67% (29/43), and deployment 
+*Corresponding author.
+E-mail address: Olu.Akeredolu@warwick.ac.uk (O. Akeredolu). 
+Contents lists available at ScienceDirect
+Computers & Security
+u{�~zkw! s{yo|kr o>!ÐÐÐ1ow�o �to~1m{y2w{m k�o2m{�o
+https://doi.org/10.1016/j.cose.2026.105170
+Received 14 December 2025; Received in revised form 3 August 2026; Accepted 13 September 2026  Computers  & Security  172 (2027)  105170  
+Available  online  17 September  2026  
+0167-4048/©  2026  The Authors.  Published  by Elsevier  Ltd. This is an open access  article  under  the CC BY license  ( http://creativecommons.org/licenses/by/4.0/  ). 
+
+discontinuity in 72% (31/43)—are not evidence that fusion is unnec -
+essary, but rather evidence that current fusion designs fail to accom -
+modate the clinical assurance constraints required to make such 
+integration viable.
+This capability is specifically required when risk assessment must 
+span the cyber-physical boundary of clinical operations. Three reference 
+cases from the reviewed corpus contextualise this requirement: cross- 
+domain impact analysis, where a technical vulnerability such as a 
+DICOM buffer overflow must be interpreted in the context of clinical 
+workflow disruption (Silvestri et al., 2023 ; Guo et al., 2023 ); IoMT de-
+vice compromise, where identifying an affected infusion pump requires 
+correlating device-level indicators with asset and configuration context 
+rather than relying on a single log source (see Table 9); and regulatory 
+audit traceability, where demonstrating GDPR Article 32 compliance 
+demands linking a mitigated threat to a specific security clause and 
+clinical risk decision (Ampel et al., 2024 ; Samtani et al., 2022 ). In each 
+situation, reliable risk assessment depends upon correlating multiple 
+intelligence forms that cannot be interpreted independently.
+Nevertheless, multimodal CTI fusion should not be regarded as 
+universally appropriate. Our synthesis indicates that organisations with 
+relatively static infrastructures, limited CTI maturity, or constrained 
+computational resources (Section 3.3) may derive only a limited incre -
+mental benefit from complex fusion architectures relative to their 
+implementation costs. Likewise, where reliable intelligence originates 
+predominantly from a single modality, appropriately scoped conven -
+tional CSRA approaches may remain operationally preferable. These 
+considerations, consistent with the resource and maturity constraints 
+identified throughout this review (Sections 3.3, 3.7), establish bound -
+aries for the applicability of multimodal CTI fusion, indicating that its 
+adoption should be justified by operational need rather than techno -
+logical preference alone. Accordingly, when multimodal CTI fusion is 
+operationally justified, the persistent barriers of semantic misalignment, 
+regulatory-methodological drift, and deployment discontinuity remain 
+the principal obstacles to its effective translation into a clinically 
+deployable cybersecurity risk assessment.
+However, a persistent ""implementation gap"" separates academically 
+validated CTI fusion techniques from their operational adoption in 
+healthcare-specific CSRA (Samtani et al., 2022 ; Unsworth et al., 2022 ). 
+Across the reviewed corpus, this gap arises from three recurring struc-
+tural failures: semantic misalignment between CTI artefacts and CSRA 
+constructs, regulatory drift due to the absence of clause-level trace-
+ability, and deployment discontinuity caused by clinical edge-resource 
+constraints. This gap is illustrated by a prevalent lack of real-world 
+validation for proposed models (Samtani et al., 2022 ) and significant 
+operational barriers, such as challenges with model explainability and 
+computational latency, that limit the deployment of academic pro-
+totypes (Unsworth et al., 2022 ).
+In this work, fusion mechanisms—techniques for integrating het-
+erogeneous CTI sources—are evaluated not as ends in themselves but as 
+vehicles for achieving assurance-aligned deployment.
+To precisely frame this implementation gap, we delineate the com-
+plementary roles of Cyber Threat Intelligence (CTI) and Cybersecurity 
+Risk Assessment (CSRA). CTI focuses on the external threat 
+landscape—collecting and analysing data about adversaries and TTPs to 
+produce evidence-based knowledge (Samtani et al., 2022 ). CSRA is an 
+internal process that evaluates organisational vulnerabilities and their 
+impacts to generate a prioritised understanding of risk (Ampel et al., 
+2024 ). Their convergence in healthcare is essential yet challenged by 
+semantic misalignment between technical threat indicators and clinical 
+risk constructs (Silvestri et al., 2023 ).
+This persistent disconnect reflects a fundamental misalignment be-
+tween academic research incentives and clinical operational re-
+quirements (Lin et al., 2023 ; Ampel et al., 2024 ). This manifests 
+practically when healthcare organisations implement academically 
+validated models that achieve high detection accuracy in research set-
+tings but cannot generate the clause-level audit trails required for GDPR Article 32 compliance, resulting in failed regulatory audits despite 
+technical sophistication (Samtani et al., 2022 ). For example, a model 
+might accurately flag an anomalous network flow from a medical device 
+but fail to provide a human-readable justification linking that event to a 
+specific patient safety risk or a corresponding HIPAA security rule, 
+rendering it useless for clinical governance.
+This divergence is systemic and carries profound implications for 
+clinical deployment and patient safety. Whereas academic pursuits often 
+prioritise predictive accuracy on benchmark datasets, clinical practice 
+demands clause-level regulatory traceability, operational explainability, 
+and strict adherence to resource constraints. The consequences of this 
+misalignment are documented in the literature, leading to tangible 
+operational failures. For instance, models achieving high detection ac-
+curacy in research settings have been shown to fail GDPR Article 32 
+compliance audits because they cannot generate the required clause- 
+level audit trails, creating compliance liability despite technical so-
+phistication (Samtani et al., 2022 ).
+Furthermore, neglecting edge-readiness incurs quantifiable perfor -
+mance costs. Our synthesis of the literature reveals that commonly re-
+ported model latency exceeded 300 ms and memory footprints 
+surpassed 400 MB (Guo et al., 2023 ; Huang et al., 2024 ). The evidence 
+we consolidated indicates this exceeds the deployable thresholds for 
+standard IoMT or bedside monitoring hardware as noted in clinical 
+validations (Chakraborty et al., 2023 ). This creates a costly paradox for 
+healthcare providers: procuring academically advanced solutions that 
+are operationally unusable, thereby wasting resources while leaving 
+critical vulnerabilities unaddressed (Unsworth et al., 2022 ). Thus, the 
+divergence directly perpetuates the high risks CSRA is meant to mitigate.
+This critical oversight—the failure to co-design systems around the 
+essential triad of explainability, regulatory traceability, and edge-read -
+iness—constitutes what we term an 'ecosystem misalignment failure.' 
+This concept is derived from the recurrent observation in the literature 
+that tools that achieve high academic benchmarks are operationally 
+irrelevant in clinical practice, failing to provide the necessary audit trails 
+or to function within resource constraints (Samtani et al., 2022 ; 
+Unsworth et al., 2022 ; Lones, 2024 ). This failure perpetuates systemic 
+vulnerabilities by hindering the adoption of otherwise sophisticated 
+tools.
+In healthcare, these are not ancillary concerns but critical pre-
+requisites; risk-assessment outputs must be intelligible to clinical 
+stakeholders, support demonstrable regulatory compliance, and be 
+computationally feasible on constrained infrastructure (Sun et al., 2023 ; 
+Silvestri et al., 2023 ). The documented manifestations of this 
+failure—including fragmented methodologies, inconsistent reporting 
+standards, and critical shortcomings in explainability and 
+auditability—collectively form the primary barrier to clinical adoption 
+(Xiao et al., 2024 ; Wiafe et al., 2020 ).
+To address this critical gap, this systematic review is guided by the 
+following research question: How can qualitative, quantitative, and lin-
+guistic cyber-threat intelligence be harmonised into a healthcare-specific 
+Cybersecurity Risk Assessment (CSRA) that is explainable, auditable, and 
+deployable on constrained clinical hardware?
+This review argues that the failure to bridge the academic-practical 
+divide in CTI integration is a fundamental oversight of the critical 
+triad of explainability, regulatory traceability, and edge-readiness. This 
+oversight has tangible consequences: it leaves healthcare organisations 
+vulnerable to patient safety incidents, non-compliance with stringent 
+regulations, and the wasteful procurement of cutting-edge solutions that 
+prove to be clinically undeployable. To overcome this, this paper pre-
+sents a systematic review whose primary output is the identification of 
+this triadic constraint failure and the synthesis of a conceptual harmo -
+nisation framework as a design blueprint to guide future development, 
+complete with a defined validation pathway. It is crucial to note that the 
+proposed blueprint is a conceptual framework derived from our syn-
+thesis of the literature; its empirical implementation and validation are 
+explicitly framed as a critical future research agenda in Section 6. In O. Akeredolu et al.                                                                                                                                                                                                                             Computers  & Security  172 (2027)  105170  
+2 ",publisher_cue:doi_prefix(10.1016)
+Elsevier/1-s2.0-S0950705120304822-main.pdf,Aproactivedecisionsupportsystemforpredictingtrafficcrashevents: Acriticalanalysisofimbalancedclassdistribution,Knowledge-BasedSystems,Elsevier,ZouhairElamraniAbouElassada; HajarMousannifa; HassanAlMoatassimeb,"aLISI Laboratory, Computer Science Department, FSSM, Cadi Ayyad University, Morocco; bOSER Research Team, Computer Science Department, FSTG, Cadi Ayyad University, Morocco",Z.ElamraniAbouElassad,z.elamrani@uca.ma,"Real-timecrashpredictionplaysakeyroleinenhancingtrafficsafetyaswellasmitigatingdisruptions to road users. The further improvements of predictability require the systemic analysis of crash likelihoodwithinthedriver–vehicle–environmenttriptych.Thisstudypresentsaproactivedecision supportsystemthatcanpredictcrasheventsbasedonvehiclekinematics,driverinputs,roadway geometric features and real-time weather data. Modeling approaches that rely on Random forest, Support Vector Machine and Multilayer Perceptron machine learning techniques were applied to establishefficientcrashpredictions.Moreover,crasheventsaregenerallyunexpectedandoccurrarely, thusclassificationresultscanyielddeceivinglyhighpredictionperformancewhichareusuallydriven by the majority class at the expense of having poor performance on the crucial minority class. Therefore,thispaperattemptstoaddtothecurrentknowledgebyinvestigatingcrashlikelihoodbased oncompareddifferentdatabalancingtechniquestoimprovethepredictiveperformancethroughthree balancingtechniques:over-sampling,under-samplingandsyntheticminorityover-sampling(SMOTE). ThehighestperformanceshavebeenacquiredusingSMOTEstrategyasMLPachieveda94.5%precision, 94.2%f1-score,93.7%AUCand95.3%recall,whileSVMachieveda91.5%g-mean.Furthermore,results indicatedthatmorethan62%oftotalcrasheshavebeenreportedindownhillsandcurveddownhills, and44%ofallcrashinstanceshavebeenreportedduringbothsnowandrainweatherpatterns.Overall, thefindingshighlightedthesignificanceoftheexplanatoryvariablesassociatedwithpotentialcrash eventsandcansuggesttodecision-makersasafeandcrediblesystemforenhancingtrafficsafety.",2020,10.1016/j.knosys.2020.106314,Crashprediction; Proactivedecisionsupportsystem; Machinelearning; Class-imbalance; Drivingsimulator,"Knowledge-BasedSystems205(2020)106314
+Contents lists available at ScienceDirect
+Knowledge-BasedSystems
+journal homepage: www.elsevier.com/locate/knosys
+Aproactivedecisionsupportsystemforpredictingtrafficcrashevents:
+Acriticalanalysisofimbalancedclassdistribution
+ZouhairElamraniAbouElassada,∗,HajarMousannifa,HassanAlMoatassimeb
+aLISI Laboratory, Computer Science Department, FSSM, Cadi Ayyad University, Morocco
+bOSER Research Team, Computer Science Department, FSTG, Cadi Ayyad University, Morocco
+a r t i c l e i n f o
+Article history:
+Received30January2020
+Receivedinrevisedform2July2020
+Accepted22July2020
+Availableonline25July2020
+Keywords:
+Crashprediction
+Proactivedecisionsupportsystem
+Machinelearning
+Class-imbalance
+Drivingsimulatora b s t r a c t
+Real-timecrashpredictionplaysakeyroleinenhancingtrafficsafetyaswellasmitigatingdisruptions
+to road users. The further improvements of predictability require the systemic analysis of crash
+likelihoodwithinthedriver–vehicle–environmenttriptych.Thisstudypresentsaproactivedecision
+supportsystemthatcanpredictcrasheventsbasedonvehiclekinematics,driverinputs,roadway
+geometric features and real-time weather data. Modeling approaches that rely on Random forest,
+Support Vector Machine and Multilayer Perceptron machine learning techniques were applied to
+establishefficientcrashpredictions.Moreover,crasheventsaregenerallyunexpectedandoccurrarely,
+thusclassificationresultscanyielddeceivinglyhighpredictionperformancewhichareusuallydriven
+by the majority class at the expense of having poor performance on the crucial minority class.
+Therefore,thispaperattemptstoaddtothecurrentknowledgebyinvestigatingcrashlikelihoodbased
+oncompareddifferentdatabalancingtechniquestoimprovethepredictiveperformancethroughthree
+balancingtechniques:over-sampling,under-samplingandsyntheticminorityover-sampling(SMOTE).
+ThehighestperformanceshavebeenacquiredusingSMOTEstrategyasMLPachieveda94.5%precision,
+94.2%f1-score,93.7%AUCand95.3%recall,whileSVMachieveda91.5%g-mean.Furthermore,results
+indicatedthatmorethan62%oftotalcrasheshavebeenreportedindownhillsandcurveddownhills,
+and44%ofallcrashinstanceshavebeenreportedduringbothsnowandrainweatherpatterns.Overall,
+thefindingshighlightedthesignificanceoftheexplanatoryvariablesassociatedwithpotentialcrash
+eventsandcansuggesttodecision-makersasafeandcrediblesystemforenhancingtrafficsafety.
+©2020PublishedbyElsevierB.V.
+1. Introduction
+Trafficaccidentsareoneofthemostseriousandthreatening
+problemsthatencounterssocietiesnowadays,havingadetrimen-
+talinfluencebothonapersonandcommunitylevel,resulting
+inmanyhealthissues,economiclossesandfatalities.TheWorld
+HealthOrganization[1]reportsthat1.35millionpeoplediein
+roadtrafficcrasheseveryyear,andafurther20–50millionare
+injuredordisabledworldwide.Theeffectsofroadgeometryand
+weatherconditionshavebeenidentifiedtohavemajorimpacts
+ontheidentificationofcrashevents[2–4].Ontheotherhand,
+related research depicted the vital implication of driver input
+responses and vehicle kinematics on safe driving and on the
+identification of crash and near-crash events [5–7]. However,
+littleefforthasbeenmadetoquantifytheeffectsofreal-timedata
+combining weather conditions and road geometry along with
+drivingmaneuveringinputsandvehiclekinematicsonpredicting
+theoccurrenceofcrashcollisions.Therefore,areliablesystem
+∗Correspondingauthor.
+E-mail address: z.elamrani@uca.ma(Z.ElamraniAbouElassad).forcrashcollisionsforecastingandproactivesafetyanalysisis
+undeniablyofgreatinterestandnecessity.
+Crashanalysisisacomplexmechanism,affectedbyvarious
+contributingfactorsincludingthevehicletelemetry,driverstate
+andenvironmentalfactors[8,9].Whiletherelatedresearchhave
+investigatedunsafedrivingbehaviorsinanattempttocharac-
+terize traffic crashes and develop real-time road management
+policies[6,10,11],exploringtheimpactofrealtimeinformation
+acquiredfromthedriver,vehicle,weatherandroadgeometry
+schemeisrelativelylimited.Weatherstatuswasfoundtocause
+thatmorethan1.25millionaccidents(21%ofallvehiclecrashes),
+leading to about 418,000 injuries (19% of crash injuries), and
+nearly5000casualties(16%ofallcasualties)[12],however,itwas
+foundthatmostoftheliteraturethatadoptedweathervariables
+incrashassessmentuseddataobtainedfrompolicecrashreports
+whichcouldbesusceptibletoinaccuraciesasthereportedcondi-
+tionsmaybewhatwereobservedbythepersonfillingthecrash
+reportandnottheeffectiveweatherstatusatthetimeofaccident
+[5,13]. Also, driver input action as well as vehicle kinematics
+haveproventohaveanessentialimpactontherecognitionof
+crash and near-crash events [6,14]. As concerns the roadway
+https://doi.org/10.1016/j.knosys.2020.106314
+0950-7051/ ©2020PublishedbyElsevierB.V.
+
+2 Z. Elamrani Abou Elassad, H. Mousannif and H. Al Moatassime / Knowledge-Based Systems 205 (2020) 106314
+geometry,relevantscholarsstudiedtheeffectsofroutegeometric
+characteristics and how they lead to a substantial change of
+thedrivingbehavior[4,15].Inthisstudy,real-timedatawere
+gatheredusingadrivingsimulator;transportationresearchhas
+beenactivelyadoptingdrivingsimulationexperiencesastheyare
+muchsafer,withthemajoradvantageofpossessingfullempirical
+control over conditions and the capacity to explore multiple
+designstructures[16].Theadoptedroutelayoutincludedvarious
+geometrytypessuchasuphills,downhills,curves,straightlines
+androundaboutstretches,whereassimulationswereconducted
+during three adverse weather covariates namely fog, rain and
+snowseasons.Thedriverinputresponses(e.g.pedalpositions
+andwheelangles)alongwithvehiclekinematics(e.g.speedand
+Time-To-Collision)weresystematicallyrecordedduringthetrials
+andpreprocessedinordertoidentifythebestprecursorsforcrash
+eventsevaluation.
+In crash prediction analysis, traditional statistical learning-
+based techniques such as logistic regression [10], quantile re-
+gression[17]anddiscriminantanalysis[18]havebeenlargely
+utilized. However, statistical models for crash prediction fre-
+quentlysufferfrompoordataqualityandrequiregreatdealof
+historical data and provide unsatisfying results when treating
+featureswithahighnumberofcategories[19,20].Conversely,
+machinelearning(ML)-basedmodelshaveproventosupersede
+statisticalanalysisinpredictingforthcomingeventsandhavere-
+portedsatisfyingresultsinmanytransportationsystems[21–23].
+ThesignificantinterestsofMLmodelscanbecharacterizedby
+(i)theirautonomouslysurmountingmajornon-linearproblems
+usingdatasetsfrommultiplesources;(ii)theirabilitytoeasily
+incorporate newly data in an attempt to improve estimation
+performance, (iii) and their predictive and explanatory ability
+through the extraction of rules. The Support Vector Machines
+(SVM),RandomForest(RF)andMultilayerPerceptron(MLP)are
+onesofthemostsubstantialmachinelearningtechniquesthat
+havebeenusedforcrasheventsprediction[24–28].Endorsing
+SVMinassessingsafetyperformancemeasuresforvehiclecrashes
+depictedagoodhandlingofsmalldatasizes,withagreatcapabil-
+ityinproducingfewerover-fittingissueandbettergeneralization
+abilities[29].Atthesametime,relevantscholarshaveaffirmed
+theperformanceofRFinseveralfieldsasitRandomForesthas
+beenproventoreducevariancecomparedtoasingledecision
+tree,anditisalsorobusttooutliersandmissingvalues[30].On
+theotherhand,MLPgaineditspopularityowingtotheirexcel-
+lenceinvariouscomplextasksbylearningdatarepresentations
+inbothsupervisedandunsupervisedsettingsalongwithparallel
+processing, fault tolerance, and the efficiency to generalize to
+unseendatasamplesusinghierarchicalrepresentations[31].
+Anotherkeyroledeterminantinthepredictionofcrashevents
+istheratioofcrashandnon-crashinstancesinthedataset.Inroad
+accidentsrelatedobservations,thereusuallyarerelativelyfewer
+crashdatapointscomparedtonoaccidents’samples.Numerous
+researchersembracetheconventionalproportionofaccepting4
+non-accidentcasesforeachaccidentcase[29,32,33].However,
+thisislikelytoresultinimbalancesastherewouldbeabias
+towardthemajorityclasssincethatpredictivelearnersprioritize
+thelabelwiththegreaternumberofinstancesleadingtoanover-
+predictionofthisclass[5,34].Conventionally,oversamplingand
+undersamplingaretwoessentialtechniquesthatarelargelyuti-
+lizedtoaddressclass-imbalanceissue.Oversamplingapproaches
+preventdatalossbyfocusingonduplicatingthesamplesofthe
+minorityclass.Incontrast,undersamplingstrategiesattemptto
+balancetheratiooftheclassesbyeliminatingdatapointsfrom
+themajorityclass.TheSyntheticMinorityOversamplingTech-
+nique(SMOTE),judgedasoneofthemostpowerfulre-sampling
+algorithms, was presented by Chawla et al. [35] to solve the
+imbalanceissuebyproducingsyntheticinstancesfromtheminorclass.Ontheissueofskewedinstances,SMOTEiscapableofiden-
+tifyingsimilarbutmorespecificsectionsinthefeaturedimension
+asthedecisionregionfortheminorityclass[36].Toenhancethe
+performance of classification models with imbalanced dataset,
+variations of the resampling techniques along with the afore-
+mentionedclassificationmodelshavebeenemployed.Moreover,
+Thevariableextractionprocedurehasbeenconductedbasedon
+thewidelyemployedusingprincipalcomponentanalysis(PCA)
+which is a dimension reduction approach that finds a linear
+transformationoftheinputdatapointsgeneratingprojections
+oftheoriginalfeaturestoanewvariablespace[37];PCAhas
+beenprovedtobeoneoftheeffectivemethodsofdimensionality
+reductionasnoprespecifiedstructureisrequiredfortheinput
+spacewhiletheamountofvarianceexplainedbyeachvariableis
+maximizedbytheorthogonal(i.e.,uncorrelated)parameters[38].
+Theobjectiveifthisstudyisthree-fold:(1)toidentifythe
+strongestfactorscontributingtothelikelihoodofcrashinstances
+acrossvariousroutegeometriesunderadverseweathercondi-
+tionsusingcomprehensivereal-timedata,(2)toexaminetheef-
+fectsofdifferentcombinationsofthefouradoptedfeatures’cate-
+gories–roadgeometriccharacteristics,weatherpatterns,vehicle
+telemetryanddriverinputs–ontheoccurrenceofcrashevents
+and(3)todevelopmultiplepredictionmodels–RF,SVMandMLP
+– using different sampling strategies namely under-sampling,
+over-samplingandSMOTEtohandlethedataimbalanceissue.We
+aimedtothoroughlycomprehendtheinterrelationshipsamong
+variouscombinationsoftheinputspacefeatures,samplingtech-
+niquesandmodelinglearnersincrasheventsprediction.Inorder
+toreducethesamplingbiasinsplittingthedatabetweentraining
+andtestingforeachmodelbuildingprocess,weemployed10-
+foldcrossvalidation.Theremainderofthisstudyisorganizedas
+follows.First,descriptionsofthedrivingsimulatorandexperi-
+mentalprotocolwithdataanalysisareprovided.Second,inthe
+methodology section, the construction of modeling techniques
+is presented in details. Next, the results are reported and in-
+terpreted.Finally,conclusionswithfuturescopesofthepresent
+studyareoffered.
+2. Drivingsimulatorexperiment
+2.1. Participants
+Atotalof107volunteers(89malesand18females)between
+theagesof20and45(M =34.5;SD =2.60)participatedinthe
+study.Allparticipantshadafulldriver’slicenseandhadbeen
+drivingforatleastayear.Averageyearsofdrivingexperience
+ranged from 1 to 23 years (M =8.75; SD =4.22) with an
+averagehourofdrivingperdayrangingfrom1to5h(M =2.40,
+SD=1.35).Allwereinagoodhealth,andhad(correctedto)
+normalvision.Inreferencetotheprovidedinformationaboutthe
+experiment’sgeneralintentions,allparticipantswerenaïvetothe
+purposeofthestudyandgaveinformedconsentformaboutdata
+recordingoftheirdrivingperformance.
+2.2. Apparatus
+Thestudywascarriedoutusingafixed-baseddrivingsim-
+ulator located at the University of Cadi Ayyad (UCA) facility.
+Simulatordrivingstudiesholdamajoradvantageofsimulating
+conductinasafeenvironmentwithafullexperimentalcontrol
+overdrivingconditionsincludingalltypesofweather,terrain,
+andtraffic[16].Surely,itwouldbeverydangeroustocarryout
+trialsonrealroadenvironment.Thedrivingsimulationwasrun
+through the Project Cars 2 simulator by Slightly Mad Studios
+[39]usingaDELLXPSrunningonWindows10.Computational
+analyseswereperformedonthesameplatformandona2015",publisher_cue:doi_prefix(10.1016); year_from_doi
+Elsevier/1-s2.0-S0952197619302672-main.pdf,The application of machine learning techniques for driving behavior analysis: A conceptual framework and a systematic literature review,Engineering Applications of Artificial Intelligence,Elsevier,Zouhair Elamrani Abou Elassada; Hajar Mousannifa; Hassan Al Moatassimeb; Aimad Karkouchb,"aLISI Laboratory, Computer Science Department, FSSM, Cadi Ayyad University, Morocco; bOSER Research Team, Computer Science Department, FSTG, Cadi Ayyad University, Morocco",Z. Elamrani Abou Elassad,z.elamrani@uca.ma,"Driving Behavior (DB) is a complex concept describing how the driver operates the vehicle in the context of the driving scene and surrounding environment. Recently, DB assessment has become an emerging topic of great importance. However, in view of to the stochastic nature of driving, measuring and modeling, DB continues to be a challenging topic today. As such, this paper argues that to move forward in understanding the individual and organizational mechanisms influencing DB, a conceptual framework is outlined whereby DB is viewed in terms of different dimensions established within the Driver–Vehicle–Environment (DVE) system. Moreover, DB assessment has been approached by various machine learning (ML) models. Still, there has been no attempt to analyze the empirical evidence on ML models in a systematic way, furthermore, ML based DB models often face problems and raise questions that must be resolved. This article presents a systematic literature review (SLR) of the DB investigation concept; In the first phase, a framework for conceptualizing a holistic approach of the different facets in DB analysis is presented, as well as a scheme to guide the future development and implementation of DB assessment strategies. In the second phase, an overview of the literature on ML is designed, revealing a premier and unbiased survey of the existing empirical research of ML techniques that have been applied to DB analysis. The results of this study identify an interpretive framework incorporating multiple dimensions influencing the driver’s conduct, in an attempt to achieve a thorough understanding of the DB concept within the DVE system in which the drivers operate. Additionally, 82 primary studies published during the last decade and eight broadly used ML models were identified. The findings of this review prove the performance capability of the ML techniques for assessing DB. The models using the ML techniques outperform other conventional approaches. However, the application of ML models in DB analysis is still limited and more effort is needed to obtain well-formed and generalizable results. To this end, and based on the outcomes obtained in this work, future guidelines have been provided to practitioners and researchers to grasp the major contributions and challenges in the state-of-the-art research.",2019,10.1016/j.engappai.2019.103312,Machine learning; Driving behavior analysis; Conceptual framework; Systematic literature review,"Engineering Applications of Artificial Intelligence 87 (2020) 103312
+Contents lists available at ScienceDirect
+Engineering Applications of Artificial Intelligence
+journal homepage: www.elsevier.com/locate/engappai
+The application of machine learning techniques for driving behavior
+analysis: A conceptual framework and a systematic literature review✩
+Zouhair Elamrani Abou Elassada,∗, Hajar Mousannifa, Hassan Al Moatassimeb, Aimad Karkouchb
+aLISI Laboratory, Computer Science Department, FSSM, Cadi Ayyad University, Morocco
+bOSER Research Team, Computer Science Department, FSTG, Cadi Ayyad University, Morocco
+A R T I C L E I N F O
+Keywords:
+Machine learning
+Driving behavior analysis
+Conceptual framework
+Systematic literature reviewA B S T R A C T
+Driving Behavior (DB) is a complex concept describing how the driver operates the vehicle in the context of the
+driving scene and surrounding environment. Recently, DB assessment has become an emerging topic of great
+importance. However, in view of to the stochastic nature of driving, measuring and modeling, DB continues to
+be a challenging topic today. As such, this paper argues that to move forward in understanding the individual
+and organizational mechanisms influencing DB, a conceptual framework is outlined whereby DB is viewed in
+terms of different dimensions established within the Driver–Vehicle–Environment (DVE) system. Moreover, DB
+assessment has been approached by various machine learning (ML) models. Still, there has been no attempt
+to analyze the empirical evidence on ML models in a systematic way, furthermore, ML based DB models often
+face problems and raise questions that must be resolved. This article presents a systematic literature review
+(SLR) of the DB investigation concept; In the first phase, a framework for conceptualizing a holistic approach
+of the different facets in DB analysis is presented, as well as a scheme to guide the future development and
+implementation of DB assessment strategies. In the second phase, an overview of the literature on ML is
+designed, revealing a premier and unbiased survey of the existing empirical research of ML techniques that
+have been applied to DB analysis. The results of this study identify an interpretive framework incorporating
+multiple dimensions influencing the driver’s conduct, in an attempt to achieve a thorough understanding of the
+DB concept within the DVE system in which the drivers operate. Additionally, 82 primary studies published
+during the last decade and eight broadly used ML models were identified. The findings of this review prove the
+performance capability of the ML techniques for assessing DB. The models using the ML techniques outperform
+other conventional approaches. However, the application of ML models in DB analysis is still limited and
+more effort is needed to obtain well-formed and generalizable results. To this end, and based on the outcomes
+obtained in this work, future guidelines have been provided to practitioners and researchers to grasp the major
+contributions and challenges in the state-of-the-art research.
+1. Introduction
+The phenomenon concerning road traffic crashes has become a
+major concern worldwide. According to the global status report on
+road safety conducted by the World Health Organization (WHO) in
+2015, 1.25 million traffic-related fatalities occur annually worldwide,
+with millions more sustaining serious injuries and living with long-
+term adverse health consequences; road traffic injuries are currently
+estimated to be the leading cause of death among young people, and
+the main cause of death among those aged 15–29 years. (‘‘WHO |Global
+status report on road safety 2015’’, 2015). Road safety perception
+cannot be detached from the analysis of the driver behavior (DB) as
+the major part of traffic accidents is caused by human factors as it was
+✩No author associated with this paper has disclosed any potential or pertinent conflicts which may be perceived to have impending conflict with this work.
+For full disclosure statements refer to https://doi.org/10.1016/j.engappai.2019.103312.
+∗Corresponding author.
+E-mail address: z.elamrani@uca.ma (Z. Elamrani Abou Elassad).inferred that they took part in the manifestation of 95% of all accidents
+(Evans, 1991, 1996). For these purposes, analyzing DB can aid assessing
+driver performance, enhance traffic safety and, furthermore, endorse
+the development of intelligent and resilient transportation systems.
+Human driving behavior is a complex concept that, in general
+terms, delineate how the driver manipulates the vehicle in the context
+of the driving scene and surrounding environment (Martinez et al.,
+2017). In recent years, DB has become a topic of interest among the
+public and researchers; it is generally considered to be one of the
+most important factors in crash occurrence, yet due to the stochastic
+nature of driving, measuring and modeling, driving behavior continues
+to be a challenging topic today (Sagberg et al., 2015). For instance,
+https://doi.org/10.1016/j.engappai.2019.103312
+Received 4 March 2019; Received in revised form 25 August 2019; Accepted 18 October 2019
+Available online xxxx
+0952-1976/ ©2019 Elsevier Ltd. All rights reserved.
+
+Z. Elamrani Abou Elassad, H. Mousannif, H. Al Moatassime et al. Engineering Applications of Artificial Intelligence 87 (2020) 103312
+many researchers have studied the effects of driver’s physiological and
+psychological characteristics on DB from different standpoints (Ariën
+et al., 2013; Faure et al., 2016; Dahlen and White, 2006; Li et al.,
+2017a; Jacobé de Naurois et al., 2017a). On the other hand, taking
+driver’s operational maneuvers as the research objective, some schol-
+ars explored various behaviors such as lane change, acceleration and
+turning events (Ghasemzadeh and Ahmed, 2018; Kim et al., 2017; Pae-
+fgen, Kehr, Zhai, & Michahelles, 2012); Within this context, significant
+correlations were found between driving performance and the driver’s
+profile (e.g. gender, age and experience amongst others).
+While the number of traffic accidents and their outcomes, mainly
+human injuries and fatalities emphasize the prominence of investigat-
+ing the factors which contribute to their occurrence; principal factors in
+accidents include human, vehicle, and environment factors. From this
+perspective, DB has been considered a direct outcome of the impulse
+encountered from the road infrastructure, surrounding environment
+and atmosphere inside the vehicle (Waard, 1996). As such, in order to
+conduct a more reliable analysis of the DB, diverse types of parameters
+have been taken into account; The Driver–Vehicle–Environment (DVE)
+is based on the concept of the ‘‘joint’’ cognitive system, where the
+dynamic interactions between driver, vehicle and environment are
+represented in a harmonized and integrated way (Hollnagel, 2005).
+We have adopted an approach with the purpose of investigating a set
+of parameters needed for estimation of the DB, consequently, various
+DVE characteristics have been considered in an effort to analyze DB
+to improve driver safety and reduce accident rates. Although it is
+generally assumed that the characterization of the DB is related to the
+aforementioned triptych: the DVE philosophy, there has been only lim-
+ited investigation focusing on the details of this relationship and how
+the DVE characteristics influence the evaluation of the DB. However,
+perhaps most importantly, there is still a lack of a common underlying
+conceptual framework to guide this research and clearly distinguish
+the relationship between the different dimensions of the DB and the
+DVE model, as well as a commonly accepted scheme to instruct future
+implementations of DB assessment strategies.
+As the DB field evolved, researchers studied the use of algorithms
+from Machine Learning (ML), an area of artificial intelligence (AI) that
+has been studied since the late 1950s (Martens, 1959); numerous ML-
+based models were proposed to recognize or predict the DB in an
+attempt to improve the safety and comfort of drivers, as well as other
+road users. ML addresses the question of how to build a computer
+system that improves automatically through experience (Jordan and
+Mitchell, 2015). ML techniques have been characterized by (i) their
+autonomously surmounting major non-linear problems using data sets
+from multiple sources; and (ii) their ability to easily incorporate newly
+data in an attempt to improve estimation performance (Begg and Kam-
+ruzzaman, 2005; Chlingaryan et al., 2018). They are being used in the
+context of studying DB to provide users with better recommendations
+and help constructing powerful ML models. However, the ML discipline
+does not have a definite classification scheme for its algorithms, mostly
+due to the number of paradigms and the uncertainties introduced in
+the literature (Lv and Tang, 2011). Subsequently, it becomes difficult
+and confusing to choose an ML algorithm that fits one’s need when
+developing a DB computational model.
+Since the volume of research in the field of DB is expanding con-
+stantly, researchers may find it challenging to track the use and the
+trends of ML algorithms in analyzing DB. In addition, it is becom-
+ing more and more difficult to evaluate critically and to provide an
+overview of the related empirical studies. One way to assist academics
+and practitioners in using ML techniques in the assessment of the DB
+is to lay the foundations for grasping the major contributions and
+shortcomings in the state-of-the-art research. Existing literature reviews
+of DB investigation can be divided into two categories: traditional
+literature reviews (TLR) and systematic literature reviews (SLR). The
+traditional literature reviews (Halim et al., 2016b; Meiring and My-
+burgh, 2015); mainly cover the state-of-the-art and contemporary be-
+liefs, whereas more methodologically explicit approaches (Vilac et al.,2017) aim to answer various research questions pertaining to the ad-
+dressed problem. To the best of authors’ knowledge, there is no existing
+SLR that focuses on ML models for DB analysis, which motivates our
+work in this paper. Further to this, little to no research has directly
+constructed a thorough treatment of the DB concept accounting for the
+variety of its dimensions within the DVE structure. This article provides
+a systematic literature review (SLR) to identify the applications of ML
+techniques in DB assessment domain. In the first phase, A framework
+for conceptualizing DB is outlined, which illustrates a holistic approach
+of the different facets in perceiving DB as well as a scheme to instruct
+future development and implementation of the DB assessment strate-
+gies. It is expected that more information can be obtained about the
+investigation of the DB in the context of the DVE approach, and make
+better implementation or research decisions. In the second phase, an
+overview of the literature on ML is designed, revealing a premier and
+unbiased survey of the existing empirical research of ML techniques
+that have been applied to DB evaluation. Specifically, we performed
+an SLR on ML models published during the last decade (2009–2019).
+We further provide future guidelines to DB analysis practitioners and
+researchers regarding the application of the ML techniques in the field.
+The work presented on this paper is an extension of our confer-
+ence paper originally presented at the International Conference on
+Advanced Intelligent Systems for Sustainable Development - AI2SD’
+2018 (Elamrani Abou Elassad and Mousannif, 2019) which proposed
+unconventional taxonomies based on the nature of the conducted study,
+measurement patterns and supervision motives underlying the assess-
+ment models of driving behavior. Additional material has been included
+in order to create a more in-depth research paper. In comparison to our
+original work, progress has been made regarding the following aspects:
+(i) propose a theoretical framework to conceptualize driving be-
+havior within the broader organizational context, providing an
+overview of the mechanisms thought to be involved;
+(ii) summarize and clarify the available evidence regarding the ML
+techniques for constructing DB estimation models;
+(iii) identify performance accuracy and capability of ML techniques
+for constructing DB assessment models in reference to the DB
+dimensions;
+(iv) identify the modeling metrics adopted in the analysis of each of
+the DB dimensions;
+(v) illustrate comparisons of estimation accuracy between ML mod-
+els and non-ML models;
+(vi) illustrate comparisons of estimation accuracy between different
+ML models;
+(vii) summarize the strength and weakness of the ML techniques;
+(viii) assist academics to position new research activity in this domain
+appropriately.
+The rest of this paper is organized as follows: Section 2 summarizes
+the features of related work. Section 3 the DB conceptual framework
+is presented, followed by Section 4 which presents our results, while
+Section 5 serves the conclusion and discusses research implications,
+limitations and suggestions for future research.
+2. Related work
+In the past few years, substantive research has been conducted re-
+garding the DB examination. Conventionally a driver-centric approach
+has been applied to understand the precise individual features that
+contribute to the increased risk experienced by drivers, with a partic-
+ular focus on their DB. Level in the physiological state of the driver,
+Bergasa and Nuevo (2005), Karkouch et al. (2018), Lee and Chung
+(2012) and Lee et al. (2015) developed a flexible alertness monitoring
+system to capture driver physiological condition and driving aptitude
+under real-time situations. Different physiological metrics have been
+collected to detect stress responses or predict its upcoming values
+2",publisher_cue:doi_prefix(10.1016)
+Elsevier/1-s2.0-S2772375524000303-main.pdf,The application of machine learning techniques for smart irrigation systems: A systematic literature review,Smart Agricultural Technology,Elsevier,Abiadi Younes; Zouhair Elamrani Abou Elassad; Othmane El Meslouhi; Dauha Elamrani Abou Elassad; Ed-dahbi Abdel Majid,"SARS Research Team, Computer Science Department, ENSAS, Cadi Ayyad University, Morocco",A. Younes,younes.abiadi.97@gmail.com,"Smart Irrigation System is a complex concept used to control, monitor and automate the irrigation of yields by integrating artificial intelligence techniques such as Machine Learning strategies. SIS has endorsed various machine learning models. However, there has been no attempt to analyze the empirical evidence on ML models in a systematic way. Moreover, ML based SIS often face problems and raise questions that must be resolved. This article presents a systematic literature review of ML based SIS; an overview of the literature on ML is designed, revealing a premier and unbiased survey of the existing empirical research. 55 selected studies published from 2017 to 2023 and nine broadly used ML models were identified. Furthermore, four analysis aspects namely type of ML technique, estimation accuracy, model comparison, and estimation context have been outlined. The findings of this review prove the performance capability of the ML techniques endorsed within SIS. The ML techniques outperform other conventional approaches. However, the application of ML models in SIS is still limited and more effort is needed to obtain well-formed and generalizable results. To this end, and based on the outcomes obtained in this work, future guidelines have been provided to practitioners and researchers to grasp the major contributions and challenges in the state-of-the-art research.",2024,10.1016/j.atech.2024.100425,Smart irrigation system; Machine learning; Systematic literature review,"Smart Agricultural Technology 7 (2024) 100425
+Available online 11 March 2024
+2772-3755/© 2024 The Authors. Published by Elsevier B.V. This is an open access article under the CC BY license ( http://creativecommons.org/licenses/by/4.0/ ).The application of machine learning techniques for smart irrigation 
+systems: A systematic literature review 
+Abiadi Younes*, Zouhair Elamrani Abou Elassad , Othmane El Meslouhi , 
+Dauha Elamrani Abou Elassad , Ed-dahbi Abdel Majid 
+SARS Research Team, Computer Science Department, ENSAS, Cadi Ayyad University, Morocco   
+ARTICLE INFO  
+Keywords: 
+Smart irrigation system 
+Machine learning 
+Systematic literature review ABSTRACT  
+Smart Irrigation System is a complex concept used to control, monitor and automate the irrigation of yields by 
+integrating artificial intelligence techniques such as Machine Learning strategies. SIS has endorsed various 
+machine learning models. However, there has been no attempt to analyze the empirical evidence on ML models 
+in a systematic way. Moreover, ML based SIS often face problems and raise questions that must be resolved. This 
+article presents a systematic literature review of ML based SIS; an overview of the literature on ML is designed, 
+revealing a premier and unbiased survey of the existing empirical research. 55 selected studies published from 
+2017 to 2023 and nine broadly used ML models were identified. Furthermore, four analysis aspects namely type 
+of ML technique, estimation accuracy, model comparison, and estimation context have been outlined. The 
+findings of this review prove the performance capability of the ML techniques endorsed within SIS. The ML 
+techniques outperform other conventional approaches. However, the application of ML models in SIS is still 
+limited and more effort is needed to obtain well-formed and generalizable results. To this end, and based on the 
+outcomes obtained in this work, future guidelines have been provided to practitioners and researchers to grasp 
+the major contributions and challenges in the state-of-the-art research.   
+1.Introduction 
+The world knows emergency problems, foremost among them being 
+the scarcity of fresh water. Around 70 % of freshwater used in agricul -
+tural activities such irrigation and the supply nutrient for plant growth. 
+The demand for freshwater is escalating with the increasing food de-
+mand of a fast-growing population [1]. The optimal solution for this 
+problem is switching from traditional irrigation methods to new irri-
+gation systems by including new technologies such internet of thing 
+(IoT), machine learning (ML), wireless sensor network (WSN) giving 
+birth to the term smart irrigation systems (SIS). This latter allows us to 
+improve the irrigation decision-making and monitoring water systems to 
+enhance crop productivity [2]. 
+SIS aims to prevent both under-irrigation and over-irrigation, 
+ensuring optimal crop yields. Many types of crops have specific water 
+requirements that vary throughout their growth stages. Also, SIS Over-
+comes hurdles soil erosion and crop specific irrigation problem. Efficient 
+Irrigation guaranties a sustainable use of water, this indicates that SIS is 
+not trivial task, instead, it composes of several complicated steps [3]. Globally, the main purpose behind smart irrigation systems is that 
+enhance agricultural productivity at the same time reducing the envi-
+ronmental impact of crops. 
+One of the most used technics in SIS is Machine Learning. It addresses 
+the question of how to build a computer system that improves auto-
+matically through experience [4,5]. ML techniques re known for (i) their 
+capacity to independently tackle significant nonlinear challenges by 
+utilizing datasets from various origins, and (ii) their flexibility in inte-
+grating fresh data to enhance the accuracy (Mohammed [6,7]). They are 
+being used in the context of studying smart irrigation to provide users 
+with better recommendations and help constructing powerful ML 
+models. 
+ML techniques are integrated in many fields, they are used in irri-
+gation field to estimate soil moisture content, to estimate the reference 
+of evapotranspiration, to improve energy management performance and 
+to Predict water table depth. Generally speaking with ML we can provide 
+decision-making in irrigated agriculture by using meteorological and 
+soil data, also we can contribute to sustainability efforts by conserving 
+water resources. By precisely delivering water where and when it is 
+*Corresponding author. 
+E-mail address: younes.abiadi.97@gmail.com (A. Younes).  
+Contents lists available at ScienceDirect 
+Smart Agricultural Technology 
+u{�~zkw! s{yo|kr o>!ÐÐÐ1u{� ~zkw�1ow�o�to ~1m{y2�yk~�/ kr~tm�w��~k w/�omsz{w{rÞ!
+https://doi.org/10.1016/j.atech.2024.100425 
+Received 22 October 2023; Received in revised form 20 February 2024; Accepted 28 February 2024   
+
+Smart Agricultural Technology 7 (2024) 100425
+2needed, these systems reduce unnecessary irrigation, mitigate water 
+scarcity issues, and promote efficient water management practices in 
+agriculture. However, the ML discipline does not have a definite clas-
+sification scheme for its algorithms, mostly due to the number of para-
+digms and the uncertainties introduced in the literature ([8,7]b; [9]). 
+Subsequently, it becomes difficult and confusing to choose an ML al-
+gorithm that fits one’s need when developing a smart irrigation 
+computational model. 
+In order to gain a comprehensive understanding of the existing 
+research on the utilization of machine learning (ML) in smart irrigation 
+system, we conducted a systematic literature review (SLR). A SLR serves 
+to identify potential research gaps in a specific problem area and offers 
+guidance to both practitioners and researchers interested in pursuing 
+further investigations in that field. The SLR methodology entails 
+accessing relevant studies from electronic databases, synthesizing the 
+findings, and presenting them in response to the defined research 
+questions. By conducting an SLR, new perspectives emerge, aiding 
+newcomers in comprehending the current state-of-the-art in the field. 
+It is crucial for an SLR to be replicable, meaning that all the steps 
+taken must be clearly explained, and the results should be transparent 
+for other researchers to evaluate. Objectivity and transparency are key 
+factors for the success of an SLR [10]. As the name suggests, an SLR 
+necessitates a systematic approach that encompasses all the literature 
+published thus far. This study provides an exhaustive compilation of the 
+existing literature regarding the use of machine learning for smart irri-
+gation system. Additionally, we present our empirical findings and 
+address the research questions defined within this review article. For 
+this systematic literature review we collected all studies that integrated 
+the important technologies used in the process of SIS. Publications be-
+tween 2017 and 2023 were considered, in which the important tech-
+nology is machine learning with its different approaches. 
+The rest of the paper is organized as follows: Section 2 describes the 
+methodology used in this review. Section 3 presents and discusses the 
+review results. Section 4 provides the limitation of this work and Section 
+5 provides conclusions and future guidelines obtained from this sys-
+tematic review. 2.Method 
+The systematic review planning used in this work has been inspired 
+from the SLR process suggested by Kitchenham and Charters [10], the 
+process is detailed in Fig. 1, the important steps of this process: 
+Research questions identification : we construct the research 
+questions based on the purpose of SLR. 
+Search strategy design: we described the search strategy to find out 
+the important studies to the research question, this step involves both 
+identification of search terms and selection of sources to be searched in 
+order to identify the initial list. 
+Study selection criteria: we extract the relevant studies from the 
+initial list by using the inclusion and exclusion criteria that we will 
+identify in the next section, for each primary study in initial list. 
+Data extraction: we involve the design of data extraction forms to 
+collect the required information in order to answer the research 
+questions 
+Data synthesis: we determined the proper methodologies for syn-
+thesizing the extracted data based on the types of the data and the 
+research questions the data addressed. 
+A review protocol is of critical importance for an SLR (M [11]). To 
+ensure the rigorousness and repeatability of this SLR and to reduce 
+researcher bias as well, we elaborately developed the review protocol by 
+frequently holding group discussion meetings on protocol design. In the 
+next Subsection, we will present the details of the review protocol. At the 
+end of this section, we will analyze the threats to validity of the review 
+protocol. 
+3.Research questions 
+The goal of this SLR is to summarize and clarify the empirical evi-
+dence obtained from the studies using the ML techniques for SIS in the 
+literature. Toward this goal five research questions (RQs) were defined 
+as presented in Table 1. From the selected studies we identified the ML 
+techniques used in Smart irrigation system (RQ1), and then we analyzed 
+the performance of the ML techniques for SIS (RQ2). This question fo-
+cuses on the values of the performance measures for SIS, after that we 
+compare the performance of ML techniques with non-ML techniques 
+(RQ3), The aim of this question is to determine whether ML techniques 
+are better than the statistical techniques. (RQ4) we do a comparison 
+between different ML techniques, whose can be synthesized to deter -
+mine which ML models consistently outperform other ML models. The 
+final question (RQ5) determines the strengths and weakness of different 
+ML techniques. 
+4.Search strategy 
+The detailed description of the search strategies utilized in this 
+research consisted of search terms, literature resources and search pro-
+cess as explained below: 
+Fig. 1.Systematic review process.  Table 1 
+Research questions.  
+RQ# Research questions Motivation 
+RQ1 Which ML techniques have been 
+used in the literature for Smart 
+Irrigation system? Identify the ML techniques 
+commonly being used in SIS. 
+RQ2 What is the overall performance of 
+the ML techniques for SIS? Investigate the performance of the 
+ML techniques for SIS. 
+RQ3 Do ML models outperform non-ML 
+models? Investigate the performance of the 
+ML techniques over non-ML models 
+for SIS. 
+RQ4 Are there any ML techniques that 
+significantly outperform other ML 
+techniques? Investigate the performance of the 
+ML techniques over the other ML 
+techniques for SIS. 
+RQ5 What are the strengths and 
+weaknesses of the ML techniques? Determine the information about ML 
+techniques.  A. Younes et al.                                                                                                                                                                                                                                 ",publisher_cue:doi_prefix(10.1016)
+IEEE/A_Systematic_Literature_Review_on_AI-Based_Methods_and_Challenges_in_Detecting_Zero-Day_Attacks.pdf,A Systematic Literature Review on AI-Based Methods and Challenges in Detecting Zero-Day Attacks,IEEE Access,IEEE,Lip Yee Por; Zhen Dai; Siew Juan Leem; Yi Chen; Jing Yang; Farid Binbeshr; Koo Yuen Phan; Chin Soon Ku,"1Department of Computer System and Technology, Faculty of Computer Science and Information Technology, Universiti Malaya, Kuala Lumpur 50603, Malaysia; 2Interdisciplinary Research Center for Intelligent Secure Systems, King Fahd University of Petroleum and Minerals, Dhahran, Eastern Province 31261, Saudi Arabia; 3Department of Computer Science, Universiti Tunku Abdul Rahman, Kampar 31900, Malaysia",Lip Yee Por; Chin Soon Ku,porlip@um.edu.my; kucs@utar.edu.my,"The detection of zero-day attacks remains one of the most critical challenges in cybersecurity. This systematic literature review focuses on the various AI-based methods employed for detecting zero-day attacks, identifying both the strengths and weaknesses of these approaches. By critically evaluating existing literature, this review provides new insights and highlights the gaps that future research must address. The findings suggest that while artificial intelligence, particularly machine learning, offers promising solutions, there are significant challenges related to data availability, algorithmic complexity, and real-time application. This review contributes to the field by providing a comprehensive analysis of current AI-driven methods and proposing future research directions to enhance zero-day attack detection.",2024,10.1109/ACCESS.2024.3455410,Zero-day attack; CrowdStrike; intrusion detection; anomaly detection; machine learning; artificial intelligence; cybersecurity,"Received 24 July 2024, accepted 2 September 2024, date of publication 6 September 2024, date of current version 11 October 2024.
+Digital Object Identifier 10.1 109/ACCESS.2024.3455410
+A Systematic Literature Review on AI-Based
+Methods and Challenges in Detecting
+Zero-Day Attacks
+LIP YEE POR
+1, (Senior Member, IEEE), ZHEN DAI
+1, SIEW JUAN LEEM1, YI CHEN1,
+JING YANG
+1, (Graduate Student Member, IEEE), FARID BINBESHR
+2,
+KOO YUEN PHAN
+3, AND CHIN SOON KU
+3
+1Department of Computer System and Technology, Faculty of Computer Science and Information Technology, Universiti Malaya, Kuala Lumpur 50603, Malaysia
+2Interdisciplinary Research Center for Intelligent Secure Systems, King Fahd University of Petroleum and Minerals, Dhahran, Eastern Province 31261,
+Saudi Arabia
+3Department of Computer Science, Universiti Tunku Abdul Rahman, Kampar 31900, Malaysia
+Corresponding authors: Lip Yee Por (porlip@um.edu.my) and Chin Soon Ku (kucs@utar.edu.my)
+This work was supported by the KW IPPP (Research Maintenance Fee) Individual/Centre/Group at Universiti Malaya, Malaysia,
+under Grant RMF1506-2021.
+ABSTRACT The detection of zero-day attacks remains one of the most critical challenges in cybersecurity.
+This systematic literature review focuses on the various AI-based methods employed for detecting zero-day
+attacks, identifying both the strengths and weaknesses of these approaches. By critically evaluating existing
+literature, this review provides new insights and highlights the gaps that future research must address. The
+findings suggest that while artificial intelligence, particularly machine learning, offers promising solutions,
+there are significant challenges related to data availability, algorithmic complexity, and real-time application.
+This review contributes to the field by providing a comprehensive analysis of current AI-driven methods and
+proposing future research directions to enhance zero-day attack detection.
+INDEX TERMS Zero-day attack, CrowdStrike, intrusion detection, anomaly detection, machine learning,
+artificial intelligence, cybersecurity.
+I. INTRODUCTION
+Cybersecurity encompasses technologies and strategies
+aimed at protecting computer networks, systems, and related
+infrastructure from threats that could compromise their con-
+fidentiality, integrity, and availability. Recent reports indicate
+a surge in cybercrime within organizations, with zero-day
+attacks emerging as a particularly significant concern. A zero-
+day attack exploits unknown or undisclosed vulnerabilities
+in software, enabling attackers to launch exploits before any
+fix is available. This creates a critical window where devel-
+opers have zero days to address the flaw, hence the term
+‘‘zero-day.’’
+The incident involving CrowdStrike on July 19, 2024,
+underscored the urgency of addressing zero-day attacks.
+The associate editor coordinating the review of this manuscript and
+approving it for publication was Amjad Ali.During this event, CrowdStrike’s advanced detection sys-
+tems identified and neutralized a sophisticated zero-day
+attack targeting a large financial institution. This specific
+attack involved a previously unknown vulnerability in widely
+used enterprise software, potentially compromising sensitive
+data. CrowdStrike’s swift response highlighted the growing
+complexity of zero-day attacks and the critical need for con-
+tinuous advancements in detection technologies to stay ahead
+of evolving cyber threats.
+Given the significant risk posed by zero-day attacks,
+it is essential to explore the techniques and challenges
+involved in their detection, with a particular focus on artificial
+intelligence (AI). AI has rapidly become a cornerstone in
+cybersecurity, offering innovative solutions that traditional
+methods struggle to match. Understanding the current state-
+of-the-art AI methodologies and the primary difficulties
+encountered in detecting zero-day attacks is crucial. This
+144150
+2024 The Authors. This work is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 License.
+For more information, see https://creativecommons.org/licenses/by-nc-nd/4.0/ VOLUME 12, 2024
+
+L. Y. Por et al.: SLR on AI-Based Methods and Challenges in Detecting Zero-Day Attacks
+systematic literature review (SLR) aims to comprehensively
+analyze AI-based methods and challenges associated with
+zero-day attack detection. By examining a range of scholarly
+databases and publications, this review delves into the meth-
+ods for detecting zero-day attacks using AI, as well as the
+challenges faced in this endeavor.
+The primary research questions guiding this review focus
+on two key aspects of zero-day attack detection. First, the
+review discusses and evaluates the AI methods used for
+detecting zero-day attacks, aiming to identify and cate-
+gorize the various techniques employed. This assessment
+includes evaluating the effectiveness and shortcomings of
+these methods. Second, the review explores the challenges
+encountered in detecting zero-day attacks, providing insights
+that could enhance the development of more robust detection
+mechanisms.
+Aligned with these research questions, the objectives of
+this SLR are to explore the AI-based methods used to detect
+zero-day attacks and to investigate the challenges faced in this
+domain. To conduct a thorough systematic literature review,
+we employ a systematic approach, leveraging a wide range
+of renowned academic databases and repositories known
+for their scholarly articles and studies. By utilizing specific
+search keywords, this review aims to provide a comprehen-
+sive overview of the current state of knowledge, identifying
+gaps, trends, and emerging directions within the realm of
+zero-day attack detection.
+The paper is structured as follows: The research method is
+detailed in the next section. Section IIpresents the method
+used to conduct systematic literature reviews. Section III
+presents the results of the systematic literature review, adher-
+ing to PRISMA guidelines. Section IVpresents the taxonomy
+of the study. Section Vdiscusses the taxonomy derived from
+the review. Lastly, Section VIprovides the conclusions of the
+review.
+II. METHODS
+This section outlines the methodology employed to conduct
+a SLR focused on exploring methods to detect zero-day
+attacks and the corresponding challenges. The methodology
+closely adhered to the ’Preferred Reporting Items for System-
+atic Reviews and Meta-Analyses (PRISMA) framework [1],
+as detailed in the PRISMA 2020 checklist (Appendix A).
+The PRISMA approach ensured a transparent and structured
+process in the selection of articles, encompassing their iden-
+tification, screening, and inclusion. Adhering to PRISMA
+guidelines aimed to enhance the validity and reliability of
+our findings by providing a clear and visually comprehensive
+representation of the review’s methodology.
+The methodology was designed to thoroughly explore the
+methods for detecting zero-day attacks and the challenges of
+detecting zero-day attacks. We searched respected academic
+databases using specific keywords and criteria to find relevant
+studies. These studies were carefully assessed for their quality
+and relevance to our goals. We then analyzed and combined
+their findings to understand the various detection methods forzero-day attacks and how well the suggested defenses work.
+This methodological approach aimed to provide a detailed
+picture of the effectiveness of strategies designed to mitigate
+these threats and challenges.
+A. RESEARCH QUESTIONS AND OBJECTIVES
+The primary objective of this systematic literature review is to
+examine the prevailing methods and challenges in detecting
+zero-day attacks. The research questions and research objec-
+tives are as follows:
+Research Questions (RQ):
+•What are the existing methods introduced to detect zero-
+day attacks using artificial intelligence?
+•What are the challenges in detecting zero-day attacks?
+Research Objectives:
+•To identify and investigate the existing methods used
+to detect zero-day attacks using artificial intelligence.
+•To identify and investigate the challenges in detecting
+zero-day attacks.
+B. INFORMATION SOURCES/DATABASES
+We identified and selected a diverse range of databases,
+including the ACM Digital Library, IEEE Xplore, MDPI,
+SAGE Journals, Semantic Scholar, Science Direct, Scopus,
+and Web of Science. We conducted a comprehensive search
+of these databases to retrieve relevant journal articles and
+conference papers for the study.
+C. SEARCH STRATEGY/SEARCH TERMS
+Based on the research questions and objectives, we devised
+a search strategy by combining keywords and controlled
+vocabulary terms relevant to intrusion detection, anomaly
+detection, and threat detection. To ensure a comprehensive
+search result, we employed different combinations of the
+search terms and used boolean operators, including AND and
+OR. For each database involved in the searching process,
+we customized the search strategy based on its syntax and
+functionalities. The chosen search terms for this study are as
+follows:
+(‘‘intrusion detection’’ OR ‘‘anomaly detection’’ OR
+‘‘threat detection’’) AND (‘‘zero-day’’ OR ‘‘0-day’’ OR
+‘‘unknown vulnerabilities’’) AND (‘‘artificial intelligence’’
+OR ‘‘AI’’)
+D. INCLUSION AND EXCLUSION CRITERIA
+The formulation of inclusion and exclusion criteria was con-
+ducted to define the studies suitable for inclusion in the
+review and those that warranted exclusion. Table 1outlines
+the criteria used to include or exclude papers from this review.
+The decision to focus on the most recent 9 years, from
+April 2015 to April 2024, is based on several considera-
+tions. This period reflects a crucial phase of technological
+evolution, marked by substantial advancements in zero-day
+attack detection systems. By centering the literature review
+on this timeframe, the study aims to encompass the latest
+methods and challenges in detecting zero-day attacks, thereby
+VOLUME 12, 2024 144151",publisher_cue:doi_prefix(10.1109); multiple_corresponding_authors
+IEEE/Systematic_Analysis_of_Federated_Learning_Approaches_for_Intrusion_Detection_in_the_Internet_of_Things_Environment.pdf,Systematic Analysis of Federated Learning Approaches for Intrusion Detection in the Internet of Things Environment,IEEE Access,IEEE,Nuha A. Hamad; Khairul Azmi Abu Bakar; Faizan Qamar; Ahmed Mahdi Jubair; Rajina R. Mohamed; Mohamad Afendee Mohamed,"1Center for Cyber Security, Faculty of Information Science and Technology, Universiti Kebangsaan Malaysia (UKM), Bangi, Selangor 43600, Malaysia; 2University Headquarter, University of Anbar, Anbar 31001, Iraq; 3College of Computer Science and Information Technology, University of Anbar, Anbar 31001, Iraq; 4College of Computing and Informatics, Universiti Tenaga Nasional, Kajang 43000, Malaysia; 5Faculty of Informatics and Computing, Universiti Sultan Zainal Abidin, Kuala Terengganu 21300, Malaysia",Faizan Qamar,faizanqamar@ukm.edu.my,"The Internet of Things (IoT) has transformed various sectors by connecting devices, services, and applications, which boosts intelligence and operational efficiency. However, this growing connectivity has heightened concerns regarding data privacy and security, particularly for sensitive information. Intrusion detection systems (IDSs) have emerged as an effective strategy by incorporating machine learning (ML) methodologies to identify sophisticated cybersecurity threats. Traditional IDS solutions typically rely on centralized learning architectures, where data from edge nodes are transferred to central servers for analysis. This approach is effective but introduces major risks to the privacy of IoT data. Artificial intelligence (AI), specifically federated learning (FL), is a new frontier that offers an alternative option by enabling the direct implementation of distributed ML on IoT devices without requiring the sharing of raw data. FL supports decentralized and privacy-preserving learning, which makes it a critical instrument for enhancing the security of IoT ecosystems. Data security and privacy research in FL is increasingly becoming popular. However, the development of FL for IoT remains in its infancy and requires exploration in various areas. Moreover, current survey studies are limited and overlook the vital aspects of FL, particularly the diversity of datasets and the most recent methodologies employed in FL-enabled IDSs. This study conducts a systematic literature review that examines 43 studies published between 2020 and 2024. The focus revolves around recent advancements in applying AI to intrusion detection within IoT environments. This study comprehensively analyzes key ML models and datasets used to develop an IDS tailored for IoT systems. The review also explores emerging trends, challenges, and opportunities in implementing FL-based IDSs in IoT networks. The findings highlight the potential of FL to tackle pressing privacy and security challenges while enabling scalable and adaptive threat detection solutions. The study highlights important research gaps and proposes critical future directions to advance the field.",2025,10.1109/ACCESS.2025.3574672,Intrusion detection system (IDS); Internet of Things (IoT); deep learning (DL); federated learning (FL); machine learning (ML); DDoS attacks,"Received 10 May 2025, accepted 26 May 2025, date of publication 29 May 2025, date of current version 6 June 2025.
+Digital Object Identifier 10.1 109/ACCESS.2025.3574672
+Systematic Analysis of Federated Learning
+Approaches for Intrusion Detection in the
+Internet of Things Environment
+NUHA A. HAMAD1,2, KHAIRUL AZMI ABU BAKAR
+1, (Member, IEEE),
+FAIZAN QAMAR
+1, (Member, IEEE), AHMED MAHDI JUBAIR
+3,
+RAJINA R. MOHAMED4, AND MOHAMAD AFENDEE MOHAMED
+5
+1Center for Cyber Security, Faculty of Information Science and Technology, Universiti Kebangsaan Malaysia (UKM), Bangi, Selangor 43600, Malaysia
+2University Headquarter, University of Anbar, Anbar 31001, Iraq
+3College of Computer Science and Information Technology, University of Anbar, Anbar 31001, Iraq
+4College of Computing and Informatics, Universiti Tenaga Nasional, Kajang 43000, Malaysia
+5Faculty of Informatics and Computing, Universiti Sultan Zainal Abidin, Kuala Terengganu 21300, Malaysia
+Corresponding author: Faizan Qamar (faizanqamar@ukm.edu.my)
+This work was supported in part by Universiti Kebangsaan Malaysia Fundamental Research Grant Scheme (FRGS) from the Ministry of
+Higher Education under Grant FRGS/1/2023/ICT07/UKM/02/1, and in part by Universiti Kebangsaan Malaysia Geran Universiti
+Penyelidikan under Grant GUP-2024-009.
+ABSTRACT The Internet of Things (IoT) has transformed various sectors by connecting devices, services,
+and applications, which boosts intelligence and operational efficiency. However, this growing connectivity
+has heightened concerns regarding data privacy and security, particularly for sensitive information. Intru-
+sion detection systems (IDSs) have emerged as an effective strategy by incorporating machine learning
+(ML) methodologies to identify sophisticated cybersecurity threats. Traditional IDS solutions typically
+rely on centralized learning architectures, where data from edge nodes are transferred to central servers
+for analysis. This approach is effective but introduces major risks to the privacy of IoT data. Artificial
+intelligence (AI), specifically federated learning (FL), is a new frontier that offers an alternative option
+by enabling the direct implementation of distributed ML on IoT devices without requiring the sharing of
+raw data. FL supports decentralized and privacy-preserving learning, which makes it a critical instrument
+for enhancing the security of IoT ecosystems. Data security and privacy research in FL is increasingly
+becoming popular. However, the development of FL for IoT remains in its infancy and requires explo-
+ration in various areas. Moreover, current survey studies are limited and overlook the vital aspects of
+FL, particularly the diversity of datasets and the most recent methodologies employed in FL-enabled
+IDSs. This study conducts a systematic literature review that examines 43 studies published between
+2020 and 2024. The focus revolves around recent advancements in applying AI to intrusion detection
+within IoT environments. This study comprehensively analyzes key ML models and datasets used to
+develop an IDS tailored for IoT systems. The review also explores emerging trends, challenges, and
+opportunities in implementing FL-based IDSs in IoT networks. The findings highlight the potential of FL
+to tackle pressing privacy and security challenges while enabling scalable and adaptive threat detection
+solutions. The study highlights important research gaps and proposes critical future directions to advance the
+field.
+INDEX TERMS Intrusion detection system (IDS), Internet of Things (IoT), deep learning (DL), federated
+learning (FL), machine learning (ML), DDoS attacks.
+The associate editor coordinating the review of this manuscript and
+approving it for publication was Renato Ferrero
+ .
+95410
+2025 The Authors. This work is licensed under a Creative Commons Attribution 4.0 License.
+For more information, see https://creativecommons.org/licenses/by/4.0/ VOLUME 13, 2025
+
+N. A. Hamad et al.: Systematic Analysis of Federated Learning Approaches for Intrusion Detection
+I. INTRODUCTION
+The Internet of Things (IoT) represents the advent of a new
+era; it has revolutionized numerous sectors by integrating
+physical devices into interconnected networks, facilitating
+seamless connectivity and operation across different plat-
+forms. This integration has been pivotal in enhancing opera-
+tional efficiency and opening new avenues for innovation and
+automation in healthcare, manufacturing, and consumer elec-
+tronics. As devices become more interconnected than before,
+the ability of systems to operate harmoniously and exchange
+information effortlessly has represented a significant break-
+through in technological advancement [1], [2]. However, the
+rapid growth and complexity of IoT networks have introduced
+substantial security challenges. These issues can disrupt net-
+work functionality, leading to service disruptions that can
+hinder businesses, interrupt user services, and compromise
+critical infrastructure [3], [4]. The vulnerability of IoT sys-
+tems to such attacks is specifically concerning given the
+often minimal security mechanisms implemented in con-
+nected devices and their inherent resource constraints; these
+restraints include limited computational power, memory, and
+bandwidth, which can leave entire networks susceptible to
+exploitation [5], [6]. Protecting these networks from attacks
+involves more than improving the security of individual IoT
+devices [7]. An extensive approach is needed to guarantee
+network security, such as rapid threat response, real-time
+monitoring, and continuous enhancement of defense mech-
+anisms to counter evolving attack methods [8], [9].
+Intrusion detection systems (IDSs) play a crucial role in
+strengthening the security of IoT. These systems are essential
+in providing a further line of defense capable of detecting
+suspicious activities, abnormal behavior, and unauthorized
+access in real-time, which mitigates potential threats before
+they can cause serious harm [10]. However, the unique
+behaviors and network traffic patterns should be monitored
+depending on the device or network segment type. This
+way allows for the provision of tailored security responses.
+Critical sectors such as smart homes, healthcare, and manu-
+facturing rely on this flexibility to safeguard essential services
+against incursions that could compromise IoT systems, which
+place human lives at risk or interrupt vital services [11].
+Centralized machine learning (ML) is often deemed unsuit-
+able for IoT applications due to its prohibitive computational
+costs, inherent privacy, scalability, and resource-constrained
+vulnerabilities. Blockchain technology is a decentralized
+network operation that eliminates reliance on centralized
+authorities and enhances data privacy [12]. However, it still
+encounters great challenges [13].
+Furthermore, modern approaches to IDSs in IoT networks
+have shifted toward decentralized models, such as federated
+learning (FL); FL is a decentralized ML paradigm in which
+several devices or entities can train a model simultaneously
+without sharing their raw data [14]. FL enables IDSs to
+learn from distributed datasets while safeguarding the pri-
+vacy of individual devices [15], [16]. In addition to privacypreservation, FL offers enhanced adaptability and scalability
+in IoT networks. The data stays on local devices, which
+enhances resilience to cyber-attacks that target centralized
+systems and reduces the possibility of transmission data
+breaches [17]. As IoT devices continue to increase, the abil-
+ity to scale IDS solutions while maintaining high levels of
+privacy and security becomes increasingly critical. With its
+decentralized architecture, FL delivers an effective solution
+to these challenges, specifically in environments where real-
+time threat detection and response are essential [18].
+FL can be divided into three main forms: first is the hori-
+zontal FL, where the feature space of all clients is the same,
+but they differ in terms of data samples; second is the vertical
+FL, where the datasets across devices may have common
+samples, but the features are different; third and last is the
+federated transfer learning, which is applied when minimal
+overlap exists in features and samples between datasets [19],
+[20], [21]. FL facilitates highly robust and accurate detec-
+tion of cyber threats, such as Distributed Denial of Service
+(DDoS) attacks [22]. With FL, the IDS may draw on the
+expertise of all participating nodes, which improves its capac-
+ity to manage the scale and diversity of IoT environments.
+Figure 1shows a fundamental FL–IoT architecture.
+A. MOTIVATION
+Although FL has many advantages, implementing it in IoT
+security presents challenges. The heterogeneous nature of
+IoT devices, which range from low-power sensors to high-
+performance systems, introduces variability in computational
+capabilities and network connectivity [23]. This variability
+can affect the performance of federated models. Ensur-
+ing that FL models are sufficiently strong to withstand
+attacks is still a major concern. Additional studies need
+to be conducted to solve these issues, and more advanced
+ways should be developed to ensure the efficient opera-
+tion and safety of FL-based IDS solutions when applied in
+various IoT settings [24]. Comprehensive security solutions
+are considerably and increasingly required, especially those
+that handle and protect the particular constraints of IoT
+devices while accommodating the restricted computational
+and energy capabilities. Some recent studies have investi-
+gated the deployed IDS to recognize threats in IoT using
+ML approaches. However, most of these studies cover certain
+aspects of this research field, while some require further
+investigation to present a thorough analysis of these works
+and methodologies. Furthermore, the literature review might
+be lacking from other published studies. Consequently, to our
+knowledge, this systematic literature review (SLR) study is
+considered the first to analyze research articles focusing on
+IDSs applying FL approaches in IoT systems.
+B. CONTRIBUTION
+The main contributions of this study are highlighted as
+follows:
+VOLUME 13, 2025 95411",publisher_cue:doi_prefix(10.1109)
+MDPI/biomedinformatics-05-00051.pdf,Quantum-Enhanced Dual-Backbone Architecture for Accurate Gastrointestinal Disease Detection Using Endoscopic Imaging,BioMedInformatics,MDPI,Nabil Marzoug; Khidhr Halab; Othmane El Meslouhi; Zouhair Elamrani Abou Elassad; Moulay A. Akhloufi,"1Perception, Robotics, and Intelligent Machines (PRIME), Department of Computer Science, Université de Moncton, Moncton, NB E1A 3E9, Canada; 2LMPEQ Laboratory, National School of Applied Sciences, Cadi Ayyad University, Safi 46000, Morocco; 3LISI Laboratory, Faculty of Sciences Semlalia, Cadi Ayyad University, Marrakech 40000, Morocco",Moulay A. Akhloufi,moulay.akhloufi@umoncton.ca,"Background: Quantum machine learning (QML) holds significant promise for advancing medical image classification. However, its practical application to large-scale, highresolution datasets is constrained by the limited number of qubits and the inherent noise in current quantum hardware. Methods: In this study, we propose the Fused Quantum Dual-Backbone Network (FQDN), a novel hybrid architecture that integrates classical convolutional neural networks (CNNs) with quantum circuits. This design is optimized for the noisy intermediate-scale quantum (NISQ), enabling efficient computation despite hardware limitations. We evaluate FQDN on the task of gastrointestinal (GI) disease classification using wireless capsule endoscopy (WCE) images. Results: The proposed model achieves a substantial reduction in parameter complexity, with a 29.04% decrease in total parameters and a 94.44% reduction in trainable parameters, while outperforming its classical counterpart. FQDN achieves an accuracy of 95.80% on the validation set and 95.42% on the test set.Conclusions: These results demonstrate the potential of QML to enhance diagnostic accuracy in medical imaging.",2025,10.3390/biomedinformatics5030051,endoscopy images; quantum machine learning; models fusion; classification,"Academic Editor: James C. L. Chow
+Received: 7 July 2025
+Revised: 14 August 2025
+Accepted: 29 August 2025
+Published: 4 September 2025
+Citation: Marzoug, N.; Halab, K.; El
+Meslouhi, O.; Abou Elassad, Z.E.;
+Akhloufi, M.A. Quantum-Enhanced
+Dual-Backbone Architecture for
+Accurate Gastrointestinal Disease
+Detection Using Endoscopic Imaging.
+BioMedInformatics 2025 ,5, 51.
+https://doi.org/10.3390/
+biomedinformatics5030051
+Copyright: © 2025 by the authors.
+Licensee MDPI, Basel, Switzerland.
+This article is an open access article
+distributed under the terms and
+conditions of the Creative Commons
+Attribution (CC BY) license
+(https://creativecommons.org/
+licenses/by/4.0/).
+Article
+Quantum-Enhanced Dual-Backbone Architecture for Accurate
+Gastrointestinal Disease Detection Using Endoscopic Imaging
+Nabil Marzoug1
+, Khidhr Halab1
+, Othmane El Meslouhi2
+, Zouhair Elamrani Abou Elassad3
+and Moulay A. Akhloufi1,*
+1Perception, Robotics, and Intelligent Machines (PRIME), Department of Computer Science, Université de
+Moncton, Moncton, NB E1A 3E9, Canada; emn3789@umoncton.ca (N.M.); ekh3790@umoncton.ca (K.H.)
+2LMPEQ Laboratory, National School of Applied Sciences, Cadi Ayyad University, Safi 46000, Morocco;
+othmane.elmeslouhi@uca.ac.ma
+3LISI Laboratory, Faculty of Sciences Semlalia, Cadi Ayyad University, Marrakech 40000, Morocco;
+z.elamrani@uca.ac.ma
+*Correspondence: moulay.akhloufi@umoncton.ca
+Abstract
+Background: Quantum machine learning (QML) holds significant promise for advanc-
+ing medical image classification. However, its practical application to large-scale, high-
+resolution datasets is constrained by the limited number of qubits and the inherent noise
+in current quantum hardware. Methods: In this study, we propose the Fused Quantum
+Dual-Backbone Network (FQDN), a novel hybrid architecture that integrates classical con-
+volutional neural networks (CNNs) with quantum circuits. This design is optimized for the
+noisy intermediate-scale quantum (NISQ), enabling efficient computation despite hardware
+limitations. We evaluate FQDN on the task of gastrointestinal (GI) disease classification
+using wireless capsule endoscopy (WCE) images. Results: The proposed model achieves a
+substantial reduction in parameter complexity, with a 29.04% decrease in total parameters
+and a 94.44% reduction in trainable parameters, while outperforming its classical counter-
+part. FQDN achieves an accuracy of 95.80% on the validation set and 95.42% on the test
+set.Conclusions: These results demonstrate the potential of QML to enhance diagnostic
+accuracy in medical imaging.
+Keywords: endoscopy images; quantum machine learning; models fusion; classification
+1. Introduction
+Artificial intelligence (AI) is currently playing a major role in the field of computer
+vision. It has helped so much in advancing medical imaging thanks to machine (ML) and
+deep learning (DL) [ 1,2]. Convolutional neural networks (CNNs) [ 3,4], transfer learning
+strategies [ 5], and transformers [ 6] have greatly advanced the domain, while ML and DL
+have shown impressive results. However, these approaches still suffer from numerous
+limitations. One of the biggest concerns is that these algorithms, when dealing with big
+datasets, require big computational resources, and sometimes it is hard to capture complex
+data patterns [ 7]. Quantum machine learning (QML) is a novel research era that can solve
+this problem [8,9].
+QML combines the principles of quantum computing with machine learning principles.
+The purpose of this new era of research is to develop machine learning algorithms able to
+run on quantum computers [ 8]. These quantum machine algorithms will be efficient as
+they can solve the computational problem very easily [ 8]. Unlike classical computers that
+BioMedInformatics 2025 ,5, 51 https://doi.org/10.3390/biomedinformatics5030051
+
+BioMedInformatics 2025 ,5, 51 2 of 25
+work using bits (0 and 1), quantum computers work using quantum bits (qubits). Quantum
+systems are more powerful as they can use quantum properties such as superposition
+and entanglement, which allow them to represent and process states simultaneously [ 10],
+explore a vast solution space in parallel, and accelerate learning tasks [ 11]. Currently,
+quantum systems still suffer from limited qubit counts and susceptibility to noise, which
+act as barriers to developing fully quantum algorithms. This period is referred to as the
+noisy intermediate-scale quantum (NISQ) era. However, recent research has shown that
+QML can be designed to operate within the constraints of NISQ hardware. A promising
+direction is the use of hybrid quantum–classical architectures [ 12–14], which combine
+classical learning frameworks with quantum components such as parametrized quantum
+circuits (PQCs) [ 15]. These architectures are usually built using CNNs or pre-trained models
+followed by variational quantum circuits [ 7,16]. For example, ref. [ 15] introduced two
+hybrid architectures for image classification. The first, is a hybrid quantum neural network
+with parallel quantum dense layers that uses CNNs for feature extraction and trains parallel
+quantum circuits for decision making. The second model, is called HQNN-Quanv, which
+has a quanvolutional layer that performs quantum convolution operations and reduces
+input dimensionality while maintaining important features. Following the same direction,
+ref. [ 17] proposed quantum neural networks (QNNs), that use quantum convolutional
+layers in CNNs, allowing the use of quantum filters for localized feature transformation
+and improved accuracy. In another notable contribution, ref. [ 18] evaluated the impact
+of quantum layers on classical architectures like VGG-16, ResNet-18, and AlexNet for
+histopathological cancer image classification. Their study demonstrated that augmenting
+these networks with variational quantum circuits could improve performance, showing
+the power of QML for medical applications.
+In this work, we present a new hybrid QML model that uses both classical learning
+techniques with PQCs. Our approach combines model fusion with quantum processing to
+construct an efficient architecture that reduces the number of parameters while improving
+classification accuracy compared to purely classical models. The key contributions of this
+study are as follows:
+1. We propose a hybrid quantum–classical framework that effectively combines classical
+machine learning with quantum computational components.
+2. We use quantum circuits to improve the model’s ability to detect complex patterns in
+medical imaging data.
+3. We demonstrate that our model achieves superior classification performance with
+significantly fewer trainable parameters than its classical counterparts.
+The rest of this paper is organized as follows: Section 2 reviews existing deep learning
+methods for detecting gastrointestinal diseases using wireless capsule endoscopy (WCE)
+images. Section 3 explains the variational quantum circuit. Section 4 describes the proposed
+method and provides a detailed explanation of the FQDN architecture. Section 5 presents
+the experimental setup, results, and analysis. Finally, Section 6 gives conclusions and
+discusses future directions.
+2. Literature Review
+This section provides a review of existing classical approaches based on the techniques
+used. We divided the review into two main parts based on the existing number of papers
+and the techniques used: convolutional neural networks and Vision Transformer-based
+methods; followed by transfer learning-based methods. To date, for gastrointestinal (GI)
+diseases, there exist no quantum machine learning approaches to be included in this
+section. For this reason, we restrict our research to classical machine learning and deep
+learning approaches.",publisher_cue:doi_prefix(10.3390)
+MDPI/safety-11-00121.pdf,Boosting Traffic Crash Prediction Performance with Ensemble Techniques and Hyperparameter T uning,Safety,MDPI,Naima Goubraim; Zouhair Elamrani Abou Elassad; Hajar Mousannif; Mohamed Ameksa,"1LISI Laboratory, Faculty of Science Semlalia, Cadi Ayyad University, Marrakesh 40000, Morocco; 2Data Science Lab, Faculty of Science and Information Technology, Daffodil International University, Birulia 1216, Bangladesh",Naima Goubraim,n.goubraim.ced@uca.ac.ma,"Road traffic crashes are a major global challenge, resulting in significant loss of life, economic burden, and societal impact. This study seeks to enhance the precision of traffic accident prediction using advanced machine learning techniques. This study employs an ensemble learning approach combining the Random Forest, the Bagging Classifier (Bootstrap Aggregating), the Extreme Gradient Boosting (XGBoost) and the Light Gradient Boosting Machine (LightGBM) algorithms. To address class imbalance and feature relevance, we implement feature selection using the Extra Trees Classifier and oversampling using the Synthetic Minority Over-sampling Technique (SMOTE). Rigorous hyperparameter tuning is applied to optimize model performance. Our results show that the ensemble approach, coupled with hyperparameter optimization, significantly improves prediction accuracy. This research contributes to the development of more effective road safety strategies and can help to reduce the number of road accidents.",2025,10.3390/safety11040121,traffic crash prediction; machine learning; optimization,"Academic Editor: Raphael Grzebieta
+Received: 29 September 2025
+Revised: 26 November 2025
+Accepted: 27 November 2025
+Published: 9 December 2025
+Citation: Goubraim, N.; Elassad,
+Z.E.A.; Mousannif, H.; Ameksa, M.
+Boosting Traffic Crash Prediction
+Performance with Ensemble
+Techniques and Hyperparameter
+Tuning. Safety 2025 ,11, 121. https://
+doi.org/10.3390/safety11040121
+Copyright: © 2025 by the authors.
+Licensee MDPI, Basel, Switzerland.
+This article is an open access article
+distributed under the terms and
+conditions of the Creative Commons
+Attribution (CC BY) license
+(https://creativecommons.org/
+licenses/by/4.0/).
+Article
+Boosting Traffic Crash Prediction Performance with Ensemble
+Techniques and Hyperparameter T uning
+Naima Goubraim1,*
+, Zouhair Elamrani Abou Elassad1,2
+, Hajar Mousannif1
+and Mohamed Ameksa1
+1LISI Laboratory, Faculty of Science Semlalia, Cadi Ayyad University, Marrakesh 40000, Morocco
+2Data Science Lab, Faculty of Science and Information Technology, Daffodil International University,
+Birulia 1216, Bangladesh
+*Correspondence: n.goubraim.ced@uca.ac.ma
+Abstract
+Road traffic crashes are a major global challenge, resulting in significant loss of life, eco-
+nomic burden, and societal impact. This study seeks to enhance the precision of traffic
+accident prediction using advanced machine learning techniques. This study employs an en-
+semble learning approach combining the Random Forest, the Bagging Classifier (Bootstrap
+Aggregating), the Extreme Gradient Boosting (XGBoost) and the Light Gradient Boosting
+Machine (LightGBM) algorithms. To address class imbalance and feature relevance, we
+implement feature selection using the Extra Trees Classifier and oversampling using the
+Synthetic Minority Over-sampling Technique (SMOTE). Rigorous hyperparameter tuning
+is applied to optimize model performance. Our results show that the ensemble approach,
+coupled with hyperparameter optimization, significantly improves prediction accuracy.
+This research contributes to the development of more effective road safety strategies and
+can help to reduce the number of road accidents.
+Keywords: traffic crash prediction; machine learning; optimization
+1. Introduction
+1.1. Problem Definition
+Every year the traffic accident rate increases, the number of dead and injured people
+becomes threatening. A concerning trend has been identified by the World Health Organi-
+zation (WHO) in Africa, whereby road traffic deaths have increased significantly over the
+past decade. In 2021 alone, nearly 250,000 lives were lost on African roads, which contrasts
+with a global decline of 5% in road traffic fatalities during the same period. A 17% increase
+in road traffic fatalities was recorded in the Region between 2010 and 2021, as indicated
+in the WHO’s status report on road safety in the African Region in 2023 (the most recent
+update). The Region accounts for approximately 20% of all road traffic fatalities globally,
+despite representing only 15% of the world’s population and 3% of the world’s vehicles [ 1].
+In 2022, Morocco witnessed a considerable number of road accidents, as reported by
+the National Road Safety Agency of Morocco, which documented a total of 113,625 incidents.
+It is regrettable that these accidents resulted in the deaths of 3499 individuals. A thorough
+examination of the data reveals a worrisome trend. A total of 1629 fatalities occurred
+in non-urban areas. The male population was disproportionately impacted, constituting
+approximately 85% of the total number of casualties (2971). In contrast, women represented
+a comparatively smaller proportion, amounting to approximately 15% (515) [2].
+Safety 2025 ,11, 121 https://doi.org/10.3390/safety11040121
+
+Safety 2025 ,11, 121 2 of 31
+A closer examination reveals that a considerable proportion of the fatalities involved
+young people. A total of 889 victims were under the age of 25, with a significant proportion
+being very young (281 under the age of 15 and 608 between the ages of 15 and 24) [2].
+Furthermore, the type of vehicle involved also presents a cause for concern. A con-
+siderable number of fatalities were caused by motorized two- or three-wheeled vehicles,
+with motorcycles being the most prevalent type involved (1321). A further vulnerable
+group was pedestrians, accounting for 888 fatalities (25.4%). It is noteworthy that over a
+fifth of these pedestrian deaths (189) involved individuals aged 65 or over. Furthermore,
+801 deaths were recorded among passenger car users [2].
+1.2. Related Works
+In [3], the authors examine global road accident causes and propose solutions through
+a taxonomy of traffic accident analysis. Their findings indicate that 90% of studies focus
+on human factors as primary causes, which they categorize into five groups: driving
+environment, routine activities, habits, demographics, and technical issues. The authors
+analyze each category and identify key mechanisms involved, providing an overview of
+current research developments and existing gaps in the field.
+Researchers in [ 4] presented a systematic literature review of 120 studies (2010–2020) to
+investigate data acquisition methods and tools for analyzing driving behavior. The method-
+ology involves systematically categorizing data collection approaches and measuring
+their prevalence. The findings reveal that in-vehicle and IoT sensors are the predominant
+tools, used in approximately 67% of studies, with vehicle-related data being most com-
+monly collected. The authors identify a research gap regarding driver-specific data and
+recommend that future studies investigate driver, vehicle, and environment data as an
+integrated system.
+In [5] authors employed deep neural networks and computer vision techniques to
+extract clustering and depth information from images, thereby simulating driver percep-
+tion. The researchers introduced visual metrics and coordinate transformations to predict
+speeding-related accidents using ensemble models, namely Random Forest (RF), adaptive
+boosting (AdaBoost), and XGBoost. The XGBoost model exhibited superior performance. In
+order to gain insight into the factors that contribute to speeding-related accidents, methods
+for interpreting machine learning were used.
+The objective is to reduce the incidence of speeding-related accidents by identifying the
+principal causes and predicting them in real time. The development of accurate prediction
+models is of paramount importance for the implementation of proactive traffic safety
+management strategies. However, the presence of an imbalanced traffic dataset, comprising
+a greater number of non-crash than crash cases, represents a significant challenge.
+While previous studies have primarily employed under-sampling techniques, such
+as matched case–control, to balance datasets, this approach may potentially result in the
+loss of valuable information. Recently, research has focused on the exploration of over-
+sampling methods, with the use of SMOTE being a popular choice for the augmentation of
+crash events.
+The model developed by authors in [ 6] represents a significant advancement in the
+field of proactive traffic management systems, as it offers a valuable tool for real-time
+crash prediction. Over time, a number of models have been proposed for predicting the
+potential for road traffic accidents. These have yielded encouraging results through the
+utilization of input data from roadside detectors. The ability to anticipate the risk of a crash
+in real time is beneficial for the management of traffic incidents. It provides practitioners
+with essential information, enabling them to allocate resources proactively in response to
+predicted incidents.",publisher_cue:doi_prefix(10.3390)
+Springer/10.1007@978-3-030-11928-741.pdf,"Understanding Driving Behavior: Measurement, Modeling and Analysis",Advanced Intelligent Systems for Sustainable Development (AI2SD’2018),Springer,Zouhair Elamrani Abou Elassad; Hajar Mousannif,"LISI Laboratory, Cadi Ayyad University, Marrakesh, Morocco",Zouhair Elamrani Abou Elassad,z.elamrani@uca.ma,"Human factors contribute in the manifestation of 95% of all accidents; recently there has been a research emphasis on driving behavior established as an outcome of individual actions as well as psychophysical val-ues. This paper pursues the guidelines of systematic literature reviews to presentan unbiased survey of the existing research on driving behavior in line with the psychophysical state as well as the behavioral operations of the driver and to develop unconventional taxonomies based upon the nature of the conductedstudy, measurement patterns and supervision motives underlying the detection and prediction models of driving behavior. A discussion on each classi ﬁcation is provided with a focus on the dominant mechanisms thought to be involved. Theproposed overview gives insights into the scope of the problem and paves the way for grasping the major contributions and shortcomings in the state-of-the-art research.",2019,10.1007/978-3-030-11928-7_41,Driving behavior; Driving measures; Driving studies; Detection models; Prediction models,"Understanding Driving Behavior:
+Measurement, Modeling and Analysis
+Zouhair Elamrani Abou Elassad(&)and Hajar Mousannif
+LISI Laboratory, Cadi Ayyad University, Marrakesh, Morocco
+z.elamrani@uca.ma, mousannif@uca.ac.ma
+Abstract. Human factors contribute in the manifestation of 95% of all
+accidents; recently there has been a research emphasis on driving behavior
+established as an outcome of individual actions as well as psychophysical val-ues. This paper pursues the guidelines of systematic literature reviews to presentan unbiased survey of the existing research on driving behavior in line with the
+psychophysical state as well as the behavioral operations of the driver and to
+develop unconventional taxonomies based upon the nature of the conductedstudy, measurement patterns and supervision motives underlying the detection
+and prediction models of driving behavior. A discussion on each classi ﬁcation is
+provided with a focus on the dominant mechanisms thought to be involved. Theproposed overview gives insights into the scope of the problem and paves the
+way for grasping the major contributions and shortcomings in the state-of-the-art
+research.
+Keywords: Driving behavior
+/C1Driving measures /C1Driving studies /C1Detection
+models /C1Prediction models
+1 Introduction
+The World Health Organization stated that 1.3 million people die each year and tens of
+millions are injured on the world ’s roads [ 1]. In Morocco, an average of 10 civilians are
+killed and another 33 are seriously wounded every day [ 2]. Many studies have been
+conducted to identify the causes of traf ﬁc road crashes. Based on the study of 2041
+trafﬁc accidents conducted by [ 3], it was inferred that human factors took part in the
+manifestation of 95% of all accidents. In [ 4], it was depicted that in three out of ﬁve
+crashes driver-related behavioral factors were the cause of motor vehicle accidents.Hence, it becomes crucial to study the driver behavior and attitudes that may lead todangerous outcomes.
+The psychophysical state aspects along with the behavioral actions of the driver are
+considered to be key components to enhance traf ﬁce fﬁciency and to mitigate hazards
+of accidents threatening not only the driver ’s safety, but also the safety of other road
+users. In this direction, it is substantial to be able to detect driver ’s state and behavior in
+order to assess the driving risk-level to avoid dangerous situations from happening. In
+contrast, anticipating such attitudes could prevent critical conditions even before theyoccur. The literature on detection and prediction of the driver behavior shows a variety
+©Springer Nature Switzerland AG 2019
+M. Ezziyyani (Ed.): AI2SD 2018, AISC 915, pp. 452 –464, 2019.
+https://doi.org/10.1007/978-3-030-11928-7_41
+
+of approaches; although most research adopts the term “prediction ”, they only focus on
+the“detection ”of an impaired conduct, rather than on its prediction [ 5].
+Distinct study models have been carried out to monitor the behavioral features of
+the driver. Research based on the naturalistic driving studies along with ﬁeld driving
+studies and driving simulator studies have been considered the major recognition
+sources of the objective driving data [ 6], whereas subjective self-reports have been
+always examined as more open to socially desirable responding than unobtrusiveobservations [ 7,8]. Conversely, the present monitoring systems, and depending on how
+the observed data are collected, are classi ﬁed into intrusive and non-intrusive, which
+inﬂuences the reliability and accuracy of the process [ 9].
+In this paper, we review the ﬁeld of driving behavior according to the psy-
+chophysical state and the behavioral operations of the driver. Generic study-type tax-
+onomy is therefore proposed based on objective and subjective driver data thought to
+be involved. In addition, taxonomy of the data-source surveillance category, derivedfrom the review of driving behavior is also presented. Moreover, until now, no over-views of the existing driving behavior detection and prediction models have beenpresented to remove confusion surrounding the terms. This survey aims to bridge thegap related to the absence of a valid taxonomic approach for accurately classifyingdriver behavior detection and prediction paradigms.
+2 Background
+Driving is overwhelmingly an underappreciated domain of self-suf ﬁciency and major
+life activities, despite the fact that it is considered to be a substantial factor thatfacilitates most other adaptive domains, including employment, family care andresponsibilities among others [ 10]. A multi-dimensional model has conceptualized
+driving into three hierarchically organized levels of quali ﬁcations and abilities where
+lower levels are being harnessed by higher levels so that larger goals are achieved [ 11],
+shortcomings in lower levels may have heavy effects on the higher hierarchy, whilst,deﬁcits on higher levels may have little or no impact at all on the lower levels. The ﬁrst
+and lowest level is the operational level; it involves primitive mental functions such asattention, concentration, reaction time and other basic neuro-psychological compe-tencies. The second level known as the tactical level comprises behaviors and decisionsimplicated in maneuvers like lane change, turns and stops amongst others. The thirdlevel namely the strategic level is induced by the destination objectives and planning
+strategies such as the choice of the route, weather conditions and so on.
+In [12], driving behavior models that emphasize the cognitive components have
+been studied such as the multi-dimensional hierarchical model and motivational modelsthat give priority to non-fully tested situation-speci ﬁc factors rather than stable and
+individual predictors. A review capturing drivers ’tactical decisions in various traf ﬁc
+conditions have been displayed in [ 13]. The paper reviews the state-of-the-art on the
+areas of: acceleration, lane changing and gap acceptance. It was derived that most ofthe driving behavior models proposed in the literature were not estimated rigorously
+due to the limited amount of data, still, the advances in data collection technology and
+detailed trajectory data would make the estimation of improved models feasible. MoreUnderstanding Driving Behavior: Measurement, Modeling … 453",publisher_cue:doi_prefix(10.1007); title_from_pdf_metadata; multiple_emails_first_selected_for_corresponding
+Springer/ebfec654-99da-416a-895a-ec145006d0a7.pdf,Hybrid 3D Medical Image Segmentation Using CNN and Frequency Transformer Fusion,Arabian Journal for Science and Engineering,Springer,Ismayl Labbihi; Othmane El Meslouhi; Zouhair Elamrani Abou Elassad; Mohamed Benaddy; Mustapha Kardouchi; Moulay Akhlouﬁ,"1LabSI Laboratory, Faculty of Sciences, Ibn Zohr University,80000 Agadir, Morocco; 2SARS Group, National School of Applied Sciences, CadiAyyad University, 46000 Saﬁ, Morocco1 Introduction Image segmentation holds a pivotal role in medical image; 3PRIME Laboratory, Department of Computer Sciences, Université de Moncton, 18 Antonine-Maillet Ave, Moncton,NB E1A 3E9, Canada",Ismayl Labbihi,ismayl.labbihi@edu.uiz.ac.ma,"Medical image segmentation poses a signiﬁcant challenge, particularly with 3D images. This study presents a novel hybrid network for 3D medical image segmentation, which sequentially integrates convolutional neural networks (CNNs) andtransformer models. Structured with an encoder-decoder architecture, the network comprises a frequency transformer branch and a variational autoencoder branch. Initially, the CNN encoder extracts the features of volumetric spatial from the input 3D image. These features are subsequently converted into vectors and incorporated into a frequency transformer. This transformeremploys fast Fourier transforms instead of self-attention to mitigate computational complexity. Signiﬁcantly, this research marks the inaugural utilization of the Fourier transform on transformers for image segmentation employing 3D datasets. The network’s efﬁcacy was evaluated on kidney, tumor, and brain 3D datasets. It achieved remarkable results, such as a 97.54%dice score and a 95%-Hausdorff distance (95%-HD) of 3.26 mm for kidney segmentation, and an 86.92% dice score with a95%-HD of 2.57 mm for brain tumor segmentation. These results underscore the network’s potential for accurate and reliable segmentation in diverse medical imaging applications.",2024,10.1007/s13369-024-09602-5,3D medical image segmentation; Convolutional neural networks; Frequency transformer; Variational autoencoder; Fourier transforms,"Arabian Journal for Science and Engineering
+https://doi.org/10.1007/s13369-024-09602-5
+RESEARCH ARTICLE-COMPUTER ENGINEERING AND COMPUTER SCIENCE
+Hybrid 3D Medical Image Segmentation Using CNN and Frequency
+Transformer Fusion
+Ismayl Labbihi1·Othmane El Meslouhi2·Zouhair Elamrani Abou Elassad2·Mohamed Benaddy1·
+Mustapha Kardouchi3·Moulay Akhlouﬁ3
+Received: 9 June 2024 / Accepted: 9 September 2024
+© King Fahd University of Petroleum & Minerals 2024
+Abstract
+Medical image segmentation poses a signiﬁcant challenge, particularly with 3D images. This study presents a novel hybrid
+network for 3D medical image segmentation, which sequentially integrates convolutional neural networks (CNNs) andtransformer models. Structured with an encoder-decoder architecture, the network comprises a frequency transformer branch
+and a variational autoencoder branch. Initially, the CNN encoder extracts the features of volumetric spatial from the input 3D
+image. These features are subsequently converted into vectors and incorporated into a frequency transformer. This transformeremploys fast Fourier transforms instead of self-attention to mitigate computational complexity. Signiﬁcantly, this research
+marks the inaugural utilization of the Fourier transform on transformers for image segmentation employing 3D datasets. The
+network’s efﬁcacy was evaluated on kidney, tumor, and brain 3D datasets. It achieved remarkable results, such as a 97.54%dice score and a 95%-Hausdorff distance (95%-HD) of 3.26 mm for kidney segmentation, and an 86.92% dice score with a95%-HD of 2.57 mm for brain tumor segmentation. These results underscore the network’s potential for accurate and reliable
+segmentation in diverse medical imaging applications.
+Keywords 3D medical image segmentation ·Convolutional neural networks ·Frequency transformer ·Variational
+autoencoder ·Fourier transforms
+Othmane EL Meslouhi, Zouhair Elamrani Abou Elassad, Mohamed
+Benaddy, Mustapha Kardouchi and Moulay Akhlouﬁ have contributedequally to this work.
+B Ismayl Labbihiismayl.labbihi@edu.uiz.ac.ma
+Othmane El Meslouhi
+o.elmeslouhi@uca.ma
+Zouhair Elamrani Abou Elassad
+z.elamrani@uca.ma
+Mohamed Benaddy
+m.benaddy@uiz.ac.ma
+Mustapha Kardouchi
+mustapha.kardouchi@umoncton.ca
+Moulay Akhlouﬁ
+moulay.akhlouﬁ@umoncton.ca
+1LabSI Laboratory, Faculty of Sciences, Ibn Zohr University,80000 Agadir, Morocco
+2SARS Group, National School of Applied Sciences, CadiAyyad University, 46000 Saﬁ, Morocco1 Introduction
+Image segmentation holds a pivotal role in medical image
+analysis ﬁeld, serving as a standard procedure for measur-
+ing the dimensions and contours of the target organ. This
+technique is routinely applied in various contexts, includ-ing quantifying organ size and shape, conducting populationstudies, assessing diseases, formulating treatment plans,
+and facilitating machine-aided interventions. While in most
+medical applications the experts segmentation (Manually)represents the best reference, automatic methods offer the
+potential for quicker, more cost-effective, and reproducible
+segmentations. Classical approaches to medical image seg-mentation encompass a wide range of techniques, such as
+deformable [ 1] and region-growing models [ 2], clustering
+methods [ 3,4], Bayesian approaches[ 5], Region-based meth-
+ods [ 3,6,7], edge-based methods [ 3,7], and graph cuts [ 8].
+3PRIME Laboratory, Department of Computer Sciences,
+Université de Moncton, 18 Antonine-Maillet Ave, Moncton,NB E1A 3E9, Canada
+123
+
+Arabian Journal for Science and Engineering
+Recently, Deep learning techniques [ 9–11] have emerged as
+a compelling alternative to traditional methods for 2D and3D medical image segmentation missions, demonstrating
+impressive levels of accuracy. Deep learning methods have
+broadly supplanted classical techniques related to the 2D or3D medical image segmentation realm. This approaches canbe classiﬁed into two main subsets: Approaches grounded
+in convolutional neural networks (CNNs) [ 12–14] and those
+relying on vision transformers [ 15,16]. Convolutional neural
+network has proven effective in extracting feature representa-
+tions from 3D images, allowing for improved medical images
+segmentation performance. They use a shared-weights [ 17]
+neural network architecture of convolution kernels or ﬁl-
+ters. These kernels traverse all input features, generating
+translation-equivariant responses referred to as feature maps[18]. Despite their effectiveness in local feature extraction,
+CNNs face difﬁculties in capturing the global contextual
+information essential for a comprehensive understanding
+of the image. This challenge is further heightened by thepractice of stacking convolutional layers to increase depth.
+Nevertheless, this approach is not without inherent draw-
+backs, which include: 1) Deep networks often face challengesrelated to instability and overﬁtting, particularly when trained
+on limited medical image datasets [ 19]. 2) Deep networks
+struggle to train effectively due to the decreasing featurereuse issue [ 20], where lower-level features are signiﬁcantly
+impacted by successive layers. 3) In the prediction step,
+essential local information, such as pixel-wise segmenta-
+tion, and spatial resolution progressively diminishes [ 21].
+Acknowledging this limitation, the research community has
+shown a growing interest in transformers, especially follow-
+ing their hit achievement in Natural Language Processing(NLP) [ 22–24]. These networks are now being increas-
+ingly utilized for computer vision missions. They leverage
+attention mechanisms [ 25] to capture relationships between
+patches within an image and employ multi-perceptron layers[26] for modeling relationships within each patch [ 27]. Trans-
+formers are also resilient to the vanishing gradients problem
+that can arise in the context of long sequences [ 28]. Addi-
+tionally, their multi-head attention mechanism eliminates the
+need for sequential computing [ 25]. In the segmentation
+medical image realm, various transformer-based methodshave emerged, such as the transformer made strong encoder
+for medical image segmentation (TRANS-UNet) [ 29], SEg-
+mentation TRansformer (SETR) [ 30], Transformer for 3D
+Medical Image Segmentation (UNETR) [ 31] and UNET like
+Pure Transformer of Medical Image Segmentation (SWIN-
+UNET) [ 32].
+In contrast, several studies have endeavored to harness the
+advantages of both CNNs and transformer models, exempli-
+ﬁed by networks such as SegResNetV AE [ 33], 3D TransUNet
+[34] and CoTr [ 35]. In this hybrid approach, a 3D medical
+image undergoes initial feature extraction and local represen-tation learning through a CNN. Upon receiving the CNN out-
+put, the transformers can capture long-range dependenciesand contextual information across the entire 3D volume. This
+integration facilitates the creation of more comprehensive
+and accurate segmentation maps by combining the detailedlocal information extracted by the CNN with the long-rangedependencies extracted by the transformers, thereby ensuring
+a local and global understanding of the input image. While
+existing approaches have demonstrated commendable per-formance, their computational costs increase quadratically
+with the expanding number of patches. In this study, we pro-
+pose a new network for 3D medical image segmentation that
+sequentially integrates CNNs and transformers. This network
+is structured based on the Encoder/Decoder architecture,
+incorporating a frequency transformer branch [ 23,36] and
+a variational autoencoder (V AE) [ 37] branch. Initially, the
+3D image input undergoes down-sampling through the CNN
+encoder to extract volumetric spatial features, effectively cap-
+turing 3D local contextual factors. Subsequently, the volumeis transformed into a sequence-vector and incorporated tog
+a frequency transformer, utilizing fast Fourier transforms
+(FFT) [ 36] instead of self-attention [ 22] to mitigate param-
+eter increase, computation time, and reliance on extensive
+medical image datasets. The CNN decoder branch receives
+the feature embedding from the frequency transformer andprogressively conducts up-sampling. The obtained resultsare concatenated with representations extracted by the CNN
+encoder branch using skip connections in various resolu-
+tions for predicting 3D output segmentation. Additionally,alongside the CNN decoder branch, a regularization branch
+is introduced, consisting of a variational autoencoder (V AE)
+[37] for the CNN encoder. This addition aims to reconstruct
+input images and alleviate overﬁtting. To our knowledge,
+this study is the ﬁrst use of Fourier transform on transform-
+ers in 3D medical image segmentation. Proposed method hasexhibited commendable performance and results when con-trasted with the state of the art.
+2 Related Works
+This section offers a summary of the contributions of relatedworks in computer vision that employ CNNs, transformers,and diverse approaches that combine these models.
+a. CNNs-Based Methods
+Segmenting 3D images, especially in the medical domain,
+presents signiﬁcant challenges due to the complexities inher-
+ent in the ﬁeld. However, thanks to their capacity to capture
+spatial features from volumetric images, the 3D convo-lutional neural networks have acquired popularity in this
+domain. Unlike traditional 2D CNNs, 3D CNNs are more
+adept at capturing 3D spatial dependencies. To amelioratethe efﬁciency and accuracy of 3D segmentation, researchers
+123",publisher_cue:doi_prefix(10.1007); year_from_pdf_metadata; title_from_pdf_metadata; springer_glued_name_email_split_via_author_list
+Taylor&Francis/A human-in-the-loop ensemble fusion framework for road crash prediction  coping with imbalanced heterogeneous data from the driver-vehicle-environment.pdf,A human-in-the-loop ensemble fusion framework for road crash prediction: coping with imbalanced heterogeneous data from the driver-vehicle-environment system,Transportation Letters,Taylor & Francis,Dauha Elamrani Abou Elassad; Zouhair Elamrani Abou Elassad; Abdel Majid Ed-Dahbi; Othmane El Meslouhi; Mustapha Kardouchi; Moulay Akhloufi; Nusrat Jahan,"aSARS Research Team, Computer Science Department, ENSAS, Cadi Ayyad University, Marrakesh, Morocco; bData Science Laboratory, Information Technology & Management Department, Daffodil International University, Birulia, Bangladesh; cPRIME Laboratory, Computer Science Department, Moncton University, Moncton, Canada",Dauha Elamrani Abou Elassad,d.abouelassad@gmail.com,"Road accidents are an inevitable aspect of daily life, and predicting crashes is crucial for minimizing disruptions and advancing intelligent transportation technologies. This study aims to design an ensemble fusion decision system using various base classifiers and a meta-classifier to improve crash prediction efficiency within the driver-vehicle-environment system. We adopted a data-driven strategy to analyze four categories of features—driver demographics, vehicle telemetry, driver inputs, and environmental conditions—collected from a driving simulator. Optimized modeling strategies using AdaBoost, XGBoost, GBM, LightGBM, and CatBoost were implemented. Moreover, statistical logit models were also used to assess the likelihood of crashes and the correlations among key variables. Furthermore, three resampling strategies, SMOTE-TL, SMOTE-ENN, and ADASYN, were employed to address class imbalance. The best performance was achieved with GBM, XGBoost, and AdaBoost as base classifiers, SMOTE-TL for balancing, and CatBoost as the meta-classifier, with 89.78% precision, 95.69% recall, and 92.64% F1-score.",2024,10.1080/19427867.2024.2392063,Crash prediction; machine learning; data heterogeneity; fusion framework; balancing techniques,"Full Terms & Conditions of access and use can be found at
+https://www.tandfonline.com/action/journalInformation?journalCode=ytrl20
+Transportation Letters
+The International Journal of Transportation Research
+ISSN: (Print) (Online) Journal homepage: www.tandfonline.com/journals/ytrl20
+A human-in-the-loop ensemble fusion framework
+for road crash prediction: coping with imbalanced
+heterogeneous data from the driver-vehicle-
+environment system
+Dauha Elamrani Abou Elassad, Zouhair Elamrani Abou Elassad, Abdel Majid
+Ed-Dahbi, Othmane El Meslouhi, Mustapha Kardouchi, Moulay Akhloufi &
+Nusrat Jahan
+To cite this article:  Dauha Elamrani Abou Elassad, Zouhair Elamrani Abou Elassad, Abdel Majid
+Ed-Dahbi, Othmane El Meslouhi, Mustapha Kardouchi, Moulay Akhloufi & Nusrat Jahan (03 Sep
+2024): A human-in-the-loop ensemble fusion framework for road crash prediction: coping with
+imbalanced heterogeneous data from the driver-vehicle-environment system, Transportation
+Letters, DOI: 10.1080/19427867.2024.2392063
+To link to this article:  https://doi.org/10.1080/19427867.2024.2392063
+Published online: 03 Sep 2024.
+Submit your article to this journal 
+View related articles 
+View Crossmark data
+
+
+A human-in-the-loop ensemble fusion framework for road crash prediction: coping 
+with imbalanced heterogeneous data from the driver-vehicle-environment system
+Dauha Elamrani Abou Elassada, Zouhair Elamrani Abou Elassad
+a,b, Abdel Majid Ed-Dahbia, Othmane El Meslouhia, 
+Mustapha Kardouchic, Moulay Akhloufic and Nusrat Jahanb
+aSARS Research Team, Computer Science Department, ENSAS, Cadi Ayyad University, Marrakesh, Morocco; bData Science Laboratory, Information 
+Technology & Management Department, Daffodil International University, Birulia, Bangladesh; cPRIME Laboratory, Computer Science Department, 
+Moncton University, Moncton, Canada
+ABSTRACT
+Road accidents are an inevitable aspect of daily life, and predicting crashes is crucial for minimizing 
+disruptions and advancing intelligent transportation technologies. This study aims to design an ensemble 
+fusion decision system using various base classifiers and a meta-classifier to improve crash prediction 
+efficiency within the driver-vehicle-environment system. We adopted a data-driven strategy to analyze 
+four categories of features—driver demographics, vehicle telemetry, driver inputs, and environmental 
+conditions—collected from a driving simulator. Optimized modeling strategies using AdaBoost, XGBoost, 
+GBM, LightGBM, and CatBoost were implemented. Moreover, statistical logit models were also used to assess 
+the likelihood of crashes and the correlations among key variables. Furthermore, three resampling strategies, 
+SMOTE-TL, SMOTE-ENN, and ADASYN, were employed to address class imbalance. The best performance was 
+achieved with GBM, XGBoost, and AdaBoost as base classifiers, SMOTE-TL for balancing, and CatBoost as the 
+meta-classifier, with 89.78% precision, 95.69% recall, and 92.64% F1-score.ARTICLE HISTORY 
+Received 11 April 2023  
+Accepted 9 August 2024 
+KEYWORDS 
+Crash prediction; machine 
+learning; data heterogeneity; 
+fusion framework; balancing 
+techniques
+Introduction
+In spite of ongoing improvements made in the area of traffic safety 
+technology throughout recent decades, road crashes continue to 
+remain one of the leading causes of death and injury across the 
+world. Road accidents are recognized to be one of the most sig-
+nificant concerns and intimidating issues that societies are con-
+fronting nowadays, leading to many health problems, financial 
+losses, and fatalities. The World Health Organization (WHO  
+2017 ) indicates an annual occurrence of 1.35 million fatalities and 
+20–50 million injuries or disabilities globally due to road traffic 
+accidents. Understanding the factors contributing to these crashes 
+is crucial for implementing effective policies to prevent accidents. 
+A dependable system for investigating crash events and conducting 
+proactive safety analyses is undeniably valuable and essential.
+Hazardous traffic conditions and unsafe driving behaviors have 
+been examined in numerous previous studies in order to character -
+ize road crashes and develop efficient real-time traffic management 
+strategies (EL Ferouali and Abdali 2023 ; Imprialou and Quddus  
+2019 ; Li, Ma, et al. 2018 ; Wu et al. 2018 ). Despite the fact that the 
+previous studies present practical insights into the assessment of 
+unsafe driving behavior, it is essential to note that examining the 
+impact of real-time data captured from the vehicle, driver, and 
+environment is relatively limited. Relevant scholars depicted that 
+vehicle telemetry data has a high effect on the analysis of road 
+accidents (Ameksa, Mousannif, et al. 2024 ; Elamrani Abou 
+Elassad, Mousannif, and Al Moatassime 2020a ; Osman et al.  
+2018 ). Other practitioners have proven that leverage of driver 
+entries on the recognition of crash events (Elamrani Abou 
+Elassad, Mousannif, and Al Moatassime 2020c ; de Naurois et al.  
+2019 ; Osman, Hajij, Karbalaieali, et al. 2019 ). Conversely, con-
+nected research exhibited the vital implication of environmental properties such as weather conditions on road crash frequency 
+(Naik et al. 2016 ; Das, Dutta, and Sun 2019 ; Elamrani Abou 
+Elassad, Mousannif, and Al Moatassime 2020b ). Weather condi -
+tions were found to be the primary cause of more than 1.25 million 
+accidents (21% of all vehicle crashes), leading to about 418,000 
+injuries (19% of crash injuries), and nearly 5000 casualties (16% 
+of all casualties) (FHWA), yet, most of the research that endorsed 
+weather variables in crash analysis adopted data acquired from 
+police crash reports which could be susceptible to inaccuracies as 
+the reported conditions may be what were observed by the person 
+filling the crash report and not the effective weather status at the 
+time of accident (Elamrani Abou Elassad, Mousannif, and Al 
+Moatassime 2020c ; Naik et al. 2016 ; Elamrani Abou Elassad et al.  
+2023b ). In this study, real-time data was captured using a driving 
+simulator. Adopting simulation experiments in the field of trans -
+portation safety research has been increasing in recent years as they 
+imitate the driving conduct in a safe environment, with the major 
+gain of holding an entire empirical control over all contexts and the 
+ability to examine numerous designs. Moreover, it would be very 
+dangerous to carry out crash analysis simulations on real driving 
+environment (Ameksa et al. 2020 ; Elamrani Abou Elassad and 
+Mousannif 2019 ; Elamrani Abou Elassad, Mousannif, and Al 
+Moatassime 2020c ; Halim et al. 2016 ). The adopted simulation 
+scenario incorporated multiple weather conditions, namely, clear, 
+fog, rain, and snow patterns. The collected crash events are col-
+lected based on collisions between the driver’s car and other entities 
+such as other road users and fixed objects. On another note, driver 
+inputs (e.g. wheel angle and pedal positions) on top of vehicle 
+telemetry (e.g. acceleration and tires temperature) were consistently 
+registered during the simulations and preprocessed in order to 
+pinpoint the most relevant crash event precursors.
+CONTACT Dauha Elamrani Abou Elassad 
+ d.abouelassad@gmail.com 
+ SARS Research Team, Computer Science Department, ENSAS, Cadi Ayyad University, Route 
+Sidi Bouzid, PO Box 63, Sidi M’Barek Street, Marrakesh, Safi 46000, MoroccoTRANSPORTATION LETTERS                              
+https://doi.org/10.1080/19427867.2024.2392063
+© 2024 Informa UK Limited, trading as Taylor & Francis Group ",publisher_cue:doi_prefix(10.1080)
+Taylor&Francis/Class imbalanced crash prediction based on real time traffic and weather data A driving simulator study.pdf,Class-imbalanced crash prediction based on real-time traffic and weather data: A driving simulator study,Traffic Injury Prevention,Taylor & Francis,Zouhair Elamrani Abou Elassad; Hajar Mousannif; Hassan Al Moatassime,"aLISI Laboratory, Computer Science Department, FSSM, Cadi Ayyad University, Marrakesh, Morocco; bOSER Research Team, Computer Science Department, FSTG, Cadi Ayyad University, Marrakesh, Morocco",Zouhair Elamrani Abou Elassad,z.elamrani@uca.ma,"Objective: Crash occurrence prediction has been of major importance in proactively improving traffic safety and reducing potential inconveniences to road users. Conventional statistical crashprediction models frequently suffer from severe data quality issues and require a significant amount of historical data. On the other hand, even though machine learning (ML) based algorithms have proven to be powerful in predicting future outcomes in different fields of applications, they likely fail to provide satisfactory results unless a tuning parameter approach is conducted. The main objective of this article is to develop real-time crash prediction models that will poten-tially be employed within traffic management systems. Methods: In this study, two highly optimized data-driven models for crash occurrence prediction have been designed based on the popular machine learning techniques, Support Vector Machine (SVM) and deep neural network Multilayer Perceptron (MLP). To ensure that the proposed algorithms produce robust and stable performance, the optimal scheme for models ’construction has been thoroughly examined and discussed. Additionally, the further boost of models ’performance requires the systemic assessment of crash strongest precursors within the driver-vehicle-environment triptych. Therefore, three categories of features, including driver input responses, vehicle kinematics and wea-ther conditions, were measured during the execution of various driving tasks performed on a desktop driving simulator. Moreover, since crash events typically occur in rare instances tending to be underrepresented in the dataset, an imbalance-aware strategy to overcome the issue was adopted using the Synthetic Minority Oversampling TEchnique (SMOTE). Results: The results show that MLP exhibited the best performing prediction results, most particularly, in clear, overcast and snow conditions, in which MLP recall values were above 94%. Higher F1-score values were achieved in overcast and rain weather by MLP and snow conditions by SVM; whereas over 90% of G-mean levels were obtained under fog and rain conditions for MLP and snow condition for SVM. Conclusion: The findings provide new insights into crash events forecasting and may be used to promote enforcement efforts related to designing crash avoidance/warning systems that enhance the effectiveness of the system ’s application based on driver input and vehicle kinematics under various weather conditions.",2020,10.1080/15389588.2020.1723794,Crash prediction; drivingsimulator; support vector machine; multilayerperceptron; machinelearning; SMOTE,"Full Terms & Conditions of access and use can be found at
+https://www.tandfonline.com/action/journalInformation?journalCode=gcpi20
+Traffic Injury Prevention
+ISSN: 1538-9588 (Print) 1538-957X (Online) Journal homepage: https://www.tandfonline.com/loi/gcpi20
+Class-imbalanced crash prediction based on real-
+time traffic and weather data: A driving simulator
+study
+Zouhair Elamrani Abou Elassad, Hajar Mousannif & Hassan Al Moatassime
+To cite this article:  Zouhair Elamrani Abou Elassad, Hajar Mousannif & Hassan Al Moatassime
+(2020): Class-imbalanced crash prediction based on real-time traffic and weather data: A driving
+simulator study, Traffic Injury Prevention, DOI: 10.1080/15389588.2020.1723794
+To link to this article:  https://doi.org/10.1080/15389588.2020.1723794
+View supplementary material 
+Published online: 03 Mar 2020.
+Submit your article to this journal 
+View related articles 
+View Crossmark data
+
+
+Class-imbalanced crash prediction based on real-time traffic and weather data:
+A driving simulator study
+Zouhair Elamrani Abou Elassada, Hajar Mousannifa, and Hassan Al Moatassimeb
+aLISI Laboratory, Computer Science Department, FSSM, Cadi Ayyad University, Marrakesh, Morocco;bOSER Research Team, Computer Science
+Department, FSTG, Cadi Ayyad University, Marrakesh, Morocco
+ABSTRACT
+Objective: Crash occurrence prediction has been of major importance in proactively improving
+traffic safety and reducing potential inconveniences to road users. Conventional statistical crashprediction models frequently suffer from severe data quality issues and require a significant
+amount of historical data. On the other hand, even though machine learning (ML) based algo-
+rithms have proven to be powerful in predicting future outcomes in different fields of applications,
+they likely fail to provide satisfactory results unless a tuning parameter approach is conducted.
+The main objective of this article is to develop real-time crash prediction models that will poten-tially be employed within traffic management systems.
+Methods: In this study, two highly optimized data-driven models for crash occurrence prediction
+have been designed based on the popular machine learning techniques, Support Vector Machine
+(SVM) and deep neural network Multilayer Perceptron (MLP). To ensure that the proposed algorithms
+produce robust and stable performance, the optimal scheme for models ’construction has been thor-
+oughly examined and discussed. Additionally, the further boost of models ’performance requires the
+systemic assessment of crash strongest precursors within the driver-vehicle-environment triptych.
+Therefore, three categories of features, including driver input responses, vehicle kinematics and wea-ther conditions, were measured during the execution of various driving tasks performed on a desk-
+top driving simulator. Moreover, since crash events typically occur in rare instances tending to be
+underrepresented in the dataset, an imbalance-aware strategy to overcome the issue was adopted
+using the Synthetic Minority Oversampling TEchnique (SMOTE).
+Results: The results show that MLP exhibited the best performing prediction results, most particu-
+larly, in clear, overcast and snow conditions, in which MLP recall values were above 94%. Higher
+F1-score values were achieved in overcast and rain weather by MLP and snow conditions by SVM;
+whereas over 90% of G-mean levels were obtained under fog and rain conditions for MLP and
+snow condition for SVM.
+Conclusion: The findings provide new insights into crash events forecasting and may be used to
+promote enforcement efforts related to designing crash avoidance/warning systems that enhance
+the effectiveness of the system ’s application based on driver input and vehicle kinematics under
+various weather conditions.ARTICLE HISTORY
+Received 28 October 2019
+Accepted 27 January 2020
+KEYWORDS
+Crash prediction; drivingsimulator; support vector
+machine; multilayerperceptron; machinelearning; SMOTE
+Introduction
+Road traffic accidents are known to be one of the most
+major concerns and threatening problems that encounterssocieties nowadays, resulting in many health issues, eco-nomic losses and fatalities. The World Health Organization(WHO 2017 ) reports that 1.35 million people die in road
+traffic crashes every year, and a further 20-50 million areinjured or disabled worldwide. Hence, comprehending underwhat circumstances crashes occur and which factors rise thelikelihood of a car accident, would have a sizeable impacton developing effective policy interventions in order toavoid accidents from happening. Reliable crash occurrence
+forecasting and proactive safety analysis are undeniably of
+great interest and necessity.A vast majority of studies have been conducted on traffic
+accident evaluation and prevention. Crash occurrence is acomplex mechanism, influenced by multiple contributingfactors such as the driver state and environmental factors(Aljanahi, Rhodes, and Metcalfe 1999 ). Hazardous traffic
+conditions and unsafe driving behaviors have been examinedin numerous previous studies in order to characterize roadcrashes and develop efficient real-time traffic managementstrategies (Ahmed and Abdel-Aty 2012 ; Shi et al. 2018 ).
+Although the previous studies provide useful insights intopromoting positive safety practices, it is crucial to note thatin the process of crash prediction various modeling techni-ques result in different performance measures. Within thiscontext, machine learning models have proven to supersede
+CONTACT Zouhair Elamrani Abou Elassad z.elamrani@uca.ma LISI Laboratory, Computer Science Department, FSSM, Cadi Ayyad University, Marrakesh 40000, Morocco
+Associate Editor Alessandro Calvi oversaw the review of this article.
+Supplemental data for this article can be accessed online at https://doi.org/10.1080/15389588.2020.1723794
+/C2232020 Taylor & Francis Group, LLCTRAFFIC INJURY PREVENTION
+https://doi.org/10.1080/15389588.2020.1723794",publisher_cue:doi_prefix(10.1080)

@@ -15,6 +15,8 @@ Artificial Intelligence curriculum at Mundiapolis University.
 | **[03-file-manipulation](./03-file-manipulation)** | Document Ingestion & Corpus Engineering | File descriptor I/O, cursor seek, UTF-8 multilingual normalization, tabular data (CSV/Excel), PDF stream extraction (PyPDF2), regex lexical matching | **Multi-Format Ingestion Pipeline**<br>Decoded corpora, PDF parsing & merging | [Notebook](./03-file-manipulation/main.ipynb) |
 | **[04-regular-expressions](./04-regular-expressions)** | Lexical Pattern Matching & Text Engineering | Verbose regex compilation (`re.VERBOSE`), named capture groups, zero-width lookaround assertions, dynamic callback substitutions, backreference deduplication, CSV serialization | **Corpus Sanitization & Extraction Pipeline**<br>Log auditing, contact validation, ISO date normalization, relational CSV mapping | [Notebook](./04-regular-expressions/main.ipynb) |
 | **[05-spaCy-NLTK-tokenisation](./05-spaCy-NLTK-tokenisation)** | Word Tokenisation & Sentence Boundary Disambiguation | Lexical parsing, orthographic shape extraction, contraction/clitic splitting, zero-copy span slicing, Arabic script processing, dependency parsing (spaCy), Punkt unsupervised collocations (NLTK), custom pipeline component injection | **Benchmark & Disambiguation Suite**<br>spaCy vs. NLTK evaluations, custom boundary pipeline | [Notebook](./05-spaCy-NLTK-tokenisation/main.ipynb) |
+| **[06-stemming-lemmatization](./06-stemming-lemmatization)** | Morphological Normalization (Stemming & Lemmatization) | NLTK `PorterStemmer`, `LancasterStemmer`, and `SnowballStemmer` (English and Arabic), NLTK `WordNetLemmatizer` with explicit POS tags, spaCy POS-aware lemmatization (`en_core_web_sm`) | **Comparative Normalization Suite**<br>Over-stemming analysis, POS-disambiguated lemmas, Arabic stemming | [Notebook](./06-stemming-lemmatization/lemmatization.ipynb) |
+| **[07-papers-to-dataset](./07-papers-to-dataset)** | Scientific PDF Ingestion & Research Dataset Engineering | Multi-publisher `PyPDF2` extraction, verbose regexes (`re.VERBOSE`), publisher-aware first-page heuristics, `pandas` validation & CSV serialization, per-publisher heterogeneity audit | **12-Paper Structured Dataset**<br>100% extraction rate across 5 publishers, `papers_dataset.csv`, manual quality audit | [Notebook](./07-papers-to-dataset/main.ipynb) |
 | **[resources](./resources)** | Theoretical Optimization Foundations | Multiple linear regression, analytical MSE gradient derivation, discrete iteration updates | Theoretical Verification Baseline | [Directory](./resources) |
 
 ---
@@ -49,7 +51,7 @@ Artificial Intelligence curriculum at Mundiapolis University.
 4. **Download language models and NLTK linguistic corpora:**
    ```bash
    python3 -m spacy download en_core_web_sm
-   python3 -c "import nltk; nltk.download('stopwords'); nltk.download('punkt'); nltk.download('punkt_tab')"
+   python3 -c "import nltk; nltk.download('stopwords'); nltk.download('punkt'); nltk.download('punkt_tab'); nltk.download('wordnet'); nltk.download('omw-1.4')"
    ```
 
 ### Executing Laboratories
@@ -66,6 +68,8 @@ Navigate to:
 - `03-file-manipulation/main.ipynb` to execute data ingestion, encoding verification, PDF stream parsing, and regex extraction.
 - `04-regular-expressions/main.ipynb` to execute server log parsing, directory validation, text normalization, and CSV extraction.
 - `05-spaCy-NLTK-tokenisation/main.ipynb` to execute lexical tokenisation, orthographic shape analysis, Arabic script processing, and sentence boundary disambiguation.
+- `06-stemming-lemmatization/lemmatization.ipynb` to compare Porter, Lancaster, and Snowball stemming against POS-aware spaCy and WordNet lemmatization (including Arabic stemming).
+- `07-papers-to-dataset/main.ipynb` to run the multi-publisher scientific PDF extraction pipeline, export `papers_dataset.csv`, and review the per-publisher heterogeneity audit.
 
 ---
 
