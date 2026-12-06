@@ -11,7 +11,7 @@ Rather than treating word reduction as a single uniform step, the notebook demon
 The laboratory directory is organized into the following layout:
 
 ```text
-06-stemming-lemmatization/
+labs/06-stemming-lemmatization/
 ├── README.md                          # Technical specification, normalization overview, and usage guide
 └── lemmatization.ipynb                # Interactive notebook covering stemming, lemmatization, and Arabic stemming
 ```
@@ -81,10 +81,10 @@ The notebook evaluates morphological normalization across two parallel paradigms
 
 ### Setup and Execution
 
-From the `06-stemming-lemmatization` directory, install dependencies and download the required models if not already present, then run `lemmatization.ipynb` sequentially:
+From the `labs/06-stemming-lemmatization` directory, install dependencies and download the required models if not already present, then run `lemmatization.ipynb` sequentially:
 
 ```bash
-cd 06-stemming-lemmatization
+cd labs/06-stemming-lemmatization
 python3 -m spacy download en_core_web_sm
 python3 -c "import nltk; nltk.download('wordnet'); nltk.download('omw-1.4'); nltk.download('punkt'); nltk.download('punkt_tab')"
 jupyter notebook lemmatization.ipynb
@@ -94,7 +94,7 @@ jupyter notebook lemmatization.ipynb
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](../LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](../../LICENSE) file for details.
 
 ---
 

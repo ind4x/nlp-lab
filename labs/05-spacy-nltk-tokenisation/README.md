@@ -7,7 +7,7 @@ This laboratory investigates the algorithmic, linguistic, and architectural foun
 ## Lab Structure
 
 ```text
-05-spaCy-NLTK-tokenisation/
+labs/05-spacy-nltk-tokenisation/
 ├── README.md                          # Technical specification, pipeline architecture, and benchmarks
 ├── main.ipynb                         # Unified interactive master notebook combining tokenisation and SBD
 ├── tokenisation/                      # Specialized word and sub-word tokenisation module
@@ -167,7 +167,7 @@ Evaluating sentence boundary disambiguation strategies:
 
 1. **Activate the virtual environment:**
    ```bash
-   cd 05-spaCy-NLTK-tokenisation
+   cd labs/05-spacy-nltk-tokenisation
    source .env/bin/activate
    ```
 

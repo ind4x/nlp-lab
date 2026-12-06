@@ -11,7 +11,7 @@ Rather than assuming a single uniform extraction rule works across all journals,
 The laboratory directory is organized into the following layout:
 
 ```text
-07-papers-to-dataset/
+labs/07-papers-to-dataset/
 ├── README.md                          # Laboratory specification, pipeline architecture, and audit summary
 ├── main.ipynb                         # Interactive notebook with modular extraction code, outputs, and analysis
 ├── papers_dataset.csv                 # Verified 12-row, 14-column structured dataset export
@@ -127,10 +127,10 @@ Across all 12 PDFs (`4 Elsevier`, `2 IEEE`, `2 MDPI`, `2 Springer`, `2 Taylor & 
 
 ### Setup and Execution
 
-From the `07-papers-to-dataset` directory, ensure `PyPDF2` and `pandas` are installed in the local virtual environment, then open and run `main.ipynb` sequentially in VS Code or Jupyter:
+From the `labs/07-papers-to-dataset` directory, ensure `PyPDF2` and `pandas` are installed in the local virtual environment, then open and run `main.ipynb` sequentially in VS Code or Jupyter:
 
 ```bash
-cd 07-papers-to-dataset
+cd labs/07-papers-to-dataset
 uv pip install --python .env/bin/python PyPDF2 pandas
 ```
 
@@ -140,7 +140,7 @@ Running all cells in `main.ipynb` reproduces the corpus inventory, regex unit te
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](../LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](../../LICENSE) file for details.
 
 ---
 
